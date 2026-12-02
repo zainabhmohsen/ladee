@@ -223,7 +223,7 @@ a.ad-row:hover { background: #fafcfb; }
   .ad-topbar { display: flex; padding: 8px 12px; min-height: 56px; }
   .ad-content { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .ad-tabbar {
-    display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
     background: rgba(255,255,255,.96); backdrop-filter: blur(14px); border-top: 1px solid var(--line);
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
   }

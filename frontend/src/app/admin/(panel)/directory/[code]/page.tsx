@@ -102,8 +102,8 @@ export default function ProviderEditor() {
     <form onSubmit={save}>
       <div className="ad-head">
         <div style={{ minWidth: 0 }}>
-          <a className="ad-crumb" href="/admin/directory">← Care directory</a>
-          <h1 dir="auto">{isNew ? "Add provider" : form.name || code}</h1>
+          <a className="ad-crumb" href="/admin/directory">← Doctors &amp; services</a>
+          <h1 dir="auto">{isNew ? "Add a doctor or provider" : form.name || code}</h1>
           {!isNew && <p><span className="ad-key">{code}</span></p>}
         </div>
         <label className="ad-switch">

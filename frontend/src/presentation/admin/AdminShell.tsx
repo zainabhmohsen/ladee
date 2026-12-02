@@ -14,7 +14,10 @@ import { ToastProvider } from "./Toast";
  * (The older Pages, Care directory, Menu and Site texts screens are kept in the code but not
  * linked: src/proxy.ts sends their addresses here.)
  */
-const NAV = [{ href: "/admin/registry", label: "Join requests", short: "Joins", icon: Icon.phone, tab: true }];
+const NAV = [
+  { href: "/admin/registry", label: "Join requests", short: "Joins", icon: Icon.phone, tab: true },
+  { href: "/admin/directory", label: "Doctors & services", short: "Doctors", icon: Icon.directory, tab: true },
+];
 const EDIT_SITE = "/ar/edit";
 
 const UserContext = createContext<AdminUser | null>(null);

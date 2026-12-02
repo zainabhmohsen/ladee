@@ -80,11 +80,11 @@ export default function DirectoryAdmin() {
     <>
       <div className="ad-head">
         <div>
-          <h1>Care directory</h1>
-          <p>Clinics, therapists, schools and services families can find on the site.</p>
+          <h1>Doctors &amp; services</h1>
+          <p>Doctors, clinics, therapists, schools and services that families find on the website. Add a new one with the button.</p>
         </div>
         <a className="ad-btn primary" href="/admin/directory/new">
-          <Icon.plus /> Add provider
+          <Icon.plus /> Add a doctor or provider
         </a>
       </div>
       <div className="ad-toolbar">
