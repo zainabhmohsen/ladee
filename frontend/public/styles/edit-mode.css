@@ -301,3 +301,17 @@ body.le-on [data-le-sel] { outline: 2px solid #ef725f !important; outline-offset
   .pd-row { grid-template-columns: 1fr; }
   .pd-foot .pd-btn.primary { flex: 1; }
 }
+
+/* Dashboard (back) and Sign out, always visible in the bar */
+.le-dash {
+  display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 12px 0 8px; border-radius: 10px;
+  background: rgba(255,255,255,.1); color: #fff !important; text-decoration: none !important; font-weight: 800; white-space: nowrap;
+}
+.le-dash:hover { background: rgba(255,255,255,.18); }
+.le-signout {
+  height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: transparent;
+  color: #e6f1ee; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.le-signout:hover { background: rgba(255,255,255,.1); }
+@media (max-width: 1100px) { .le-dash span { display: none; } .le-dash { padding: 0 8px; } }
+@media (max-width: 760px) { .le-signout { display: none; } }

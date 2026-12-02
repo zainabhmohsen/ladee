@@ -544,7 +544,7 @@ export function LiveEditor({ locale, page, pages, site, drafts, admin: me }: Pro
   const signOut = async () => {
     await admin.logout().catch(() => {});
     clearEditorHint();
-    window.location.assign(liveHref(locale, page.path));
+    window.location.assign("/admin/login");
   };
 
   // Short page names (the ones used in menus and back links) read better than long headings.
@@ -563,6 +563,10 @@ export function LiveEditor({ locale, page, pages, site, drafts, admin: me }: Pro
       {/* ---------- editing bar */}
       <div className="le-bar" dir="ltr" lang="en" role="toolbar" aria-label="Editing">
         <div className="le-group le-where">
+          <a className="le-dash" href="/admin" title="Back to the dashboard" onClick={(e) => { e.preventDefault(); void go("/admin"); }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+            <span>Dashboard</span>
+          </a>
           <span className="le-badge">✎ Editing</span>
           <PagePicker
             locale={locale}
@@ -595,6 +599,9 @@ export function LiveEditor({ locale, page, pages, site, drafts, admin: me }: Pro
           <button type="button" className="le-save" disabled={publishing || (!hasDrafts && status === "live")} onClick={() => void publish()}>
             {publishing ? "Publishing…" : "Publish"}
           </button>
+          <button type="button" className="le-signout" onClick={signOut}>
+            Sign out
+          </button>
           <button type="button" className="le-more" aria-expanded={moreOpen} aria-label="More" onClick={() => setMoreOpen((o) => !o)}>
             ⋯
           </button>
@@ -604,7 +611,9 @@ export function LiveEditor({ locale, page, pages, site, drafts, admin: me }: Pro
         <div className="le-sheet" dir="ltr" lang="en" role="menu">
           <div className="le-sheet-who">Signed in as {me.email}</div>
           <a role="menuitem" href={liveHref(locale, page.path)} target="_blank" rel="noreferrer">View this page live ↗</a>
+          <a role="menuitem" href="/admin" onClick={(e) => { e.preventDefault(); void go("/admin"); }}>← Dashboard</a>
           <a role="menuitem" href="/admin/registry" onClick={(e) => { e.preventDefault(); void go("/admin/registry"); }}>Join requests</a>
+          <a role="menuitem" href="/admin/directory" onClick={(e) => { e.preventDefault(); void go("/admin/directory"); }}>Doctors & services</a>
           {hasDrafts && (
             <button role="menuitem" type="button" onClick={() => void discard()}>Discard changes that are not live</button>
           )}

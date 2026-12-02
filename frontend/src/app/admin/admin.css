@@ -328,3 +328,33 @@ a.ad-row:hover { background: #fafcfb; }
 .ad-toolbar .ad-dd-small { flex: 0 1 260px; min-width: 240px; }
 .ad-dd .dd-button { min-height: 44px; border-color: #d5e2dd; border-radius: 12px; }
 @media (max-width: 640px) { .ad-toolbar .ad-dd, .ad-toolbar .ad-dd-small { flex: 1 1 100%; max-width: none; } }
+
+/* ---------- overview (first screen after sign-in) */
+.ad-home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.ad-home a { text-decoration: none !important; color: inherit; transition: transform .15s, box-shadow .15s; }
+.ad-home a:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(18,48,42,.12); }
+.ad-home-main {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 24px 26px;
+  background: linear-gradient(135deg, #163f37 0%, #0b6b62 100%) !important; color: #fff !important; border: 0 !important;
+}
+.ad-home-main strong { display: block; font-size: 22px; margin-bottom: 4px; }
+.ad-home-main span span { display: block; color: #cfe7e0; font-size: 15px; line-height: 1.5; max-width: 640px; }
+.ad-home-main > span:nth-child(2) { flex: 1; min-width: 0; }
+.ad-home-go { font-size: 28px; font-weight: 800; color: #7fd1bd; }
+.ad-home-icon { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 16px; background: rgba(255,255,255,.14); font-size: 24px; }
+.ad-home-icon.soft { background: var(--soft); color: var(--brand-2); width: 44px; height: 44px; border-radius: 14px; }
+.ad-home-icon svg { width: 22px; height: 22px; }
+.ad-home-tile { display: grid; gap: 4px; align-content: start; justify-items: start; padding: 20px 22px; }
+.ad-home-tile strong { font-size: 17px; margin-top: 8px; }
+.ad-home-big { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-top: 4px; }
+.ad-home-tile > span:not(.ad-home-big):not(.ad-badge):not(.ad-home-icon) { color: var(--muted); font-size: 14px; }
+.ad-home-tile .ad-badge { margin-top: 10px; }
+@media (max-width: 640px) {
+  .ad-home { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ad-home-main { padding: 18px; gap: 14px; }
+  .ad-home-main strong { font-size: 19px; }
+  .ad-home-main span span { font-size: 14px; }
+  .ad-home-go { display: none; }
+  .ad-home-tile { padding: 16px; }
+  .ad-home-big { font-size: 28px; }
+}

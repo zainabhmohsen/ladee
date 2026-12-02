@@ -15,6 +15,7 @@ import { ToastProvider } from "./Toast";
  * linked: src/proxy.ts sends their addresses here.)
  */
 const NAV = [
+  { href: "/admin", label: "Overview", short: "Home", icon: Icon.home, tab: true },
   { href: "/admin/registry", label: "Join requests", short: "Joins", icon: Icon.phone, tab: true },
   { href: "/admin/directory", label: "Doctors & services", short: "Doctors", icon: Icon.directory, tab: true },
 ];
@@ -25,7 +26,7 @@ export const useAdminUser = () => useContext(UserContext);
 
 function Brand() {
   return (
-    <a className="ad-brand" href="/admin/registry" style={{ textDecoration: "none" }}>
+    <a className="ad-brand" href="/admin" style={{ textDecoration: "none" }}>
       <Mark />
       <span>
         <strong>LADEE</strong>
@@ -99,7 +100,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <div className={open ? "ad-scrim open" : "ad-scrim"} onClick={() => setOpen(false)} aria-hidden="true" />
           <div className="ad-main">
             <header className="ad-topbar">
-              <a className="ad-topbar-brand" href="/admin/registry" onClick={go("/admin/registry")}>
+              <a className="ad-topbar-brand" href="/admin" onClick={go("/admin")}>
                 <Mark />
                 <span>
                   <strong>LADEE</strong>

@@ -22,10 +22,10 @@ function LoginForm() {
     try {
       await admin.login(email, password);
       setEditorHint();
-      // Back to where the editor was going; otherwise straight to the site in edit mode.
+      // Back to where the editor was going; otherwise to the dashboard.
       const next = params.get("next") ?? "";
       const safe = /^\/(admin|ar\/edit|en\/edit|fr\/edit)(\/|$|\?)/.test(next) && !next.startsWith("//");
-      window.location.assign(safe && next !== "/admin" ? next : "/ar/edit");
+      window.location.assign(safe ? next : "/admin");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not sign in");
       setBusy(false);
@@ -43,7 +43,7 @@ function LoginForm() {
       </div>
       <div>
         <h1>Sign in</h1>
-        <p>You will see the website and can click any text to change it.</p>
+        <p>Join requests, doctors and services, and editing the website.</p>
       </div>
       {error && <div className="ad-error" role="alert">{error}</div>}
       <label className="ad-field">

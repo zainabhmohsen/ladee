@@ -2,8 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE } from "@/domain/locale";
 
 const ADMIN_COOKIE = "ladee_admin";
-/** Dashboard screens that are no longer shown (the overview, pages, menu and texts: they are edited on the site itself). */
-const HIDDEN_ADMIN = /^\/admin(\/(pages|menu|texts)(\/.*)?)?\/?$/;
+/** Dashboard screens that are no longer shown (pages, menu and texts: they are edited on the site itself). */
+const HIDDEN_ADMIN = /^\/admin\/(pages|menu|texts)(\/.*)?\/?$/;
 
 /** Old static-site files that moved. */
 const OLD_PAGES: Record<string, string> = {
