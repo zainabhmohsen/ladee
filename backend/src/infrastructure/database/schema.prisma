@@ -131,6 +131,8 @@ model Provider {
   sortName        String                       @map("sort_name") @db.VarChar(300)
   aliases         String[]
   serviceTexts    String[]                     @map("service_texts")
+  serviceTextsAr  String[]                     @map("service_texts_ar")
+  serviceTextsFr  String[]                     @map("service_texts_fr")
   /// Places as shown to readers.
   locations       String[]
   /// Places as written in the source list; searched but not shown.

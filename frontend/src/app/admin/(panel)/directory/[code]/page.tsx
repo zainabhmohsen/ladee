@@ -8,7 +8,8 @@ import { LANG_TABS } from "@/presentation/admin/format";
 import { errorText, useToast } from "@/presentation/admin/Toast";
 import { direction } from "@/domain/locale";
 
-type ListField = "aliases" | "serviceTexts" | "locations" | "phones" | "phoneNotes" | "emails" | "websites";
+type ListField = "aliases" | "serviceTexts" | "serviceTextsAr" | "serviceTextsFr" | "locations" | "phones" | "phoneNotes" | "emails" | "websites";
+const SERVICE_FIELD = { en: "serviceTexts", ar: "serviceTextsAr", fr: "serviceTextsFr" } as const;
 
 /** A list typed one item per line. */
 function Lines({ label, hint, value, onChange, dir = "auto" }: { label: string; hint?: string; value: string[]; onChange: (v: string[]) => void; dir?: string }) {
@@ -142,7 +143,15 @@ export default function ProviderEditor() {
         </div>
 
         <div className="ad-card ad-card-pad ad-form">
-          <Lines label="Services" {...lines("serviceTexts")} />
+          <div>
+            <strong>Services</strong>
+            <div style={{ color: "var(--muted)", fontSize: 14, marginTop: 4 }}>What they offer, one per line, in each language. If Arabic or French is empty, the site shows the English.</div>
+          </div>
+          <div className="ad-langs-3">
+            {LANG_TABS.map(({ locale, label }) => (
+              <Lines key={locale} label={label} dir={direction(locale)} {...lines(SERVICE_FIELD[locale])} />
+            ))}
+          </div>
           <Lines label="Locations" hint="Address, hospital or town. One per line." {...lines("locations")} />
           <div className="ad-form-row">
             <Lines label="Phones" dir="ltr" {...lines("phones")} />

@@ -64,7 +64,10 @@ export interface AdminProvider {
   aliases: string[];
   categories: string[];
   governorates: string[];
+  /** Services in English; Arabic and French below (empty: the site shows the English). */
   serviceTexts: string[];
+  serviceTextsAr: string[];
+  serviceTextsFr: string[];
   locations: string[];
   searchLocations: string[];
   regions: string[];
@@ -109,7 +112,7 @@ export interface AdminOverview {
 
 export function emptyProvider(): ProviderInput {
   return {
-    name: "", sortName: "", aliases: [], categories: [], governorates: [], serviceTexts: [], locations: [], searchLocations: [],
+    name: "", sortName: "", aliases: [], categories: [], governorates: [], serviceTexts: [], serviceTextsAr: [], serviceTextsFr: [], locations: [], searchLocations: [],
     regions: [], phones: [], phoneNotes: [], emails: [], websites: [], notes: { en: [], ar: [], fr: [] },
     websiteOnly: false, officialListing: false, published: true,
   };

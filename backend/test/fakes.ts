@@ -90,6 +90,8 @@ export function provider(over: Partial<Provider> & { code: string; name: string 
     categories: ['epilepsy-directory'],
     governorates: ['beirut'],
     serviceTexts: [],
+    serviceTextsAr: [],
+    serviceTextsFr: [],
     locations: [],
     searchLocations: [],
     regions: [],

@@ -5,7 +5,8 @@ import { LocalizedText } from '../../../domain/shared/locale';
 import { Clock } from '../../ports/clock.port';
 import { IdGenerator } from '../../ports/id-generator.port';
 
-export type ProviderInput = Omit<Provider, 'id' | 'code'>;
+/** Arabic and French services may be left out (older forms): the saved ones are then kept. */
+export type ProviderInput = Omit<Provider, 'id' | 'code' | 'serviceTextsAr' | 'serviceTextsFr'> & Partial<Pick<Provider, 'serviceTextsAr' | 'serviceTextsFr'>>;
 
 /** The care directory in the dashboard: find, add, change, hide or remove providers; rename lists. */
 export class ManageDirectoryUseCase {
@@ -34,13 +35,19 @@ export class ManageDirectoryUseCase {
 
   async create(input: ProviderInput) {
     const code = await this.directory.nextProviderCode();
-    return this.save({ ...input, id: this.ids.next(), code });
+    return this.save({ ...input, serviceTextsAr: input.serviceTextsAr ?? [], serviceTextsFr: input.serviceTextsFr ?? [], id: this.ids.next(), code });
   }
 
   async update(code: string, input: ProviderInput) {
     const existing = await this.directory.findProvider(code);
     if (!existing) throw new NotFoundError('Provider not found');
-    return this.save({ ...input, id: existing.id, code });
+    return this.save({
+      ...input,
+      serviceTextsAr: input.serviceTextsAr ?? existing.serviceTextsAr,
+      serviceTextsFr: input.serviceTextsFr ?? existing.serviceTextsFr,
+      id: existing.id,
+      code,
+    });
   }
 
   async remove(code: string) {

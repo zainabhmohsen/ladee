@@ -11,7 +11,11 @@ export interface Provider {
   /** Category keys, main one first. */
   categories: string[];
   governorates: string[];
+  /** What the provider offers, in English (one line each). */
   serviceTexts: string[];
+  /** The same lines in Arabic and French; empty when not translated (English is shown then). */
+  serviceTextsAr: string[];
+  serviceTextsFr: string[];
   locations: string[];
   searchLocations: string[];
   regions: string[];
@@ -23,6 +27,12 @@ export interface Provider {
   websiteOnly: boolean;
   officialListing: boolean;
   published: boolean;
+}
+
+/** The services lines in the reader's language, English when they are not translated yet. */
+export function servicesFor(p: Pick<Provider, 'serviceTexts' | 'serviceTextsAr' | 'serviceTextsFr'>, locale: Locale): string[] {
+  const own = locale === 'ar' ? p.serviceTextsAr : locale === 'fr' ? p.serviceTextsFr : p.serviceTexts;
+  return own.length ? own : p.serviceTexts;
 }
 
 const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
@@ -82,6 +92,8 @@ export function checkProvider(p: Provider, knownCategories: Set<string>, knownGo
     categories,
     governorates,
     serviceTexts: lines(p.serviceTexts, 'Services'),
+    serviceTextsAr: lines(p.serviceTextsAr, 'Services (Arabic)'),
+    serviceTextsFr: lines(p.serviceTextsFr, 'Services (French)'),
     locations: lines(p.locations, 'Locations'),
     searchLocations: lines(p.searchLocations, 'Locations'),
     regions: lines(p.regions, 'Regions'),

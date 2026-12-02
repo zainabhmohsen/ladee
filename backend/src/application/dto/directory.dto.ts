@@ -1,4 +1,4 @@
-import { Provider } from '../../domain/entities/provider.entity';
+import { Provider, servicesFor } from '../../domain/entities/provider.entity';
 import { Locale } from '../../domain/shared/locale';
 
 export interface NamedKeyView {
@@ -6,8 +6,8 @@ export interface NamedKeyView {
   name: string;
 }
 
-/** A provider as one reader sees it: notes in their language, everything else as listed. */
-export type ProviderView = Omit<Provider, 'id' | 'notes'> & { notes: string[] };
+/** A provider as one reader sees it: services and notes in their language, everything else as listed. */
+export type ProviderView = Omit<Provider, 'id' | 'notes' | 'serviceTextsAr' | 'serviceTextsFr'> & { notes: string[] };
 
 export interface DirectoryView {
   categories: NamedKeyView[];
@@ -16,6 +16,6 @@ export interface DirectoryView {
 }
 
 export function toProviderView(p: Provider, locale: Locale): ProviderView {
-  const { id: _id, notes, ...rest } = p;
-  return { ...rest, notes: notes[locale] };
+  const { id: _id, notes, serviceTextsAr: _ar, serviceTextsFr: _fr, ...rest } = p;
+  return { ...rest, serviceTexts: servicesFor(p, locale), notes: notes[locale] };
 }

@@ -40,6 +40,8 @@ export const providerSchema = z
     categories: z.array(z.string().max(80)).min(1).max(20),
     governorates: z.array(z.string().max(80)).max(20).default([]),
     serviceTexts: lines,
+    serviceTextsAr: z.array(z.string().max(1000)).max(50).optional(),
+    serviceTextsFr: z.array(z.string().max(1000)).max(50).optional(),
     locations: lines,
     searchLocations: lines,
     regions: lines,

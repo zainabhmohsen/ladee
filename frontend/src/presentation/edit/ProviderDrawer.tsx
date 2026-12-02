@@ -5,7 +5,7 @@ import { emptyProvider, type AdminProvider, type DirectoryLists, type ProviderIn
 import { direction, LANGUAGE_NAMES, LOCALES, type Locale } from "@/domain/locale";
 import { admin } from "@/infrastructure/admin";
 
-type ListField = "aliases" | "serviceTexts" | "locations" | "phones" | "phoneNotes" | "emails" | "websites";
+type ListField = "aliases" | "serviceTexts" | "serviceTextsAr" | "serviceTextsFr" | "locations" | "phones" | "phoneNotes" | "emails" | "websites";
 
 export type DrawerTarget = { kind: "add"; category: string } | { kind: "edit"; code: string };
 
@@ -142,7 +142,9 @@ export function ProviderDrawer({
               <small>Used by the “filter by governorate” dropdown.</small>
             </fieldset>
 
-            <Lines label="Services" hint="e.g. Pediatric neurologist. One per line." {...lines("serviceTexts")} />
+            <Lines label="Services · English" hint="e.g. Pediatric neurologist. One per line." {...lines("serviceTexts")} />
+            <Lines label="Services · العربية" hint="Empty: the Arabic site shows the English." dir="rtl" {...lines("serviceTextsAr")} />
+            <Lines label="Services · Français" hint="Empty: the French site shows the English." {...lines("serviceTextsFr")} />
             <Lines label="Location" hint="Hospital, clinic or address. One per line." {...lines("locations")} />
             <div className="pd-row">
               <Lines label="Phone" dir="ltr" {...lines("phones")} />

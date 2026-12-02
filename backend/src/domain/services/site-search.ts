@@ -1,4 +1,4 @@
-import { Provider } from '../entities/provider.entity';
+import { Provider, servicesFor } from '../entities/provider.entity';
 import { PageSection } from '../entities/page.entity';
 import { Locale, LocalizedText } from '../shared/locale';
 
@@ -106,7 +106,7 @@ export function searchSite(corpus: SearchCorpus, rawQuery: string, locale: Local
     const main = p.categories[0];
     if (!main) continue;
     const governorates = p.governorates.map((g) => corpus.governorates.get(g)?.[locale]).filter(Boolean);
-    const body = [categoryName.get(main), ...p.serviceTexts, ...p.locations, ...governorates, ...p.phones, ...p.emails].filter(Boolean).join(' · ');
+    const body = [categoryName.get(main), ...servicesFor(p, locale), ...(locale === 'en' ? [] : p.serviceTexts), ...p.locations, ...governorates, ...p.phones, ...p.emails].filter(Boolean).join(' · ');
     add(p.name, body, `/services?provider=${encodeURIComponent(p.code)}#${main}`, 'provider', p.aliases.join(' '), 10);
   }
 

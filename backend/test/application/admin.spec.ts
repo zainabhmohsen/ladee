@@ -115,6 +115,14 @@ describe('directory', () => {
     await uc.remove('P0001');
     await expect(uc.get('P0001')).rejects.toBeInstanceOf(NotFoundError);
   });
+
+  it('keeps the Arabic and French services when a form does not send them', async () => {
+    const uc = new ManageDirectoryUseCase(dir(), new CountingIds(), new FixedClock());
+    await uc.update('P0001', input({ serviceTexts: ['Neurologist'], serviceTextsAr: ['طبيب أعصاب'], serviceTextsFr: ['Neurologue'] }));
+    const { serviceTextsAr: _a, serviceTextsFr: _f, ...older } = input({ serviceTexts: ['Neurologist'] });
+    await uc.update('P0001', older);
+    expect(await uc.get('P0001')).toMatchObject({ serviceTextsAr: ['طبيب أعصاب'], serviceTextsFr: ['Neurologue'] });
+  });
 });
 
 describe('call requests', () => {
