@@ -77,6 +77,7 @@ export interface DirectoryLists {
 export interface CallbackRequestRow {
   id: string;
   patientName: string;
+  condition: string;
   contactName: string;
   phone: string;
   locale: Locale;

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CONTACT_NAME_MAX } from '../../domain/entities/callback-request.entity';
+import { CONDITION_MAX, CONTACT_NAME_MAX } from '../../domain/entities/callback-request.entity';
 import { DEFAULT_LOCALE, LOCALES } from '../../domain/shared/locale';
 
 const locale = z.enum(LOCALES).default(DEFAULT_LOCALE);
@@ -23,6 +23,7 @@ export const searchQuery = z
 export const callbackSchema = z
   .object({
     patientName: z.string().trim().min(2).max(CONTACT_NAME_MAX),
+    condition: z.string().trim().min(2).max(CONDITION_MAX),
     contactName: z.string().trim().max(CONTACT_NAME_MAX).optional(),
     phone: z.string().trim().min(7).max(40),
     permission: z.literal(true),

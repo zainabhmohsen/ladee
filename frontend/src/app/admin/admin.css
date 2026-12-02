@@ -223,7 +223,7 @@ a.ad-row:hover { background: #fafcfb; }
   .ad-topbar { display: flex; padding: 8px 12px; min-height: 56px; }
   .ad-content { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .ad-tabbar {
-    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
     background: rgba(255,255,255,.96); backdrop-filter: blur(14px); border-top: 1px solid var(--line);
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
   }
@@ -286,3 +286,13 @@ a.ad-row:hover { background: #fafcfb; }
   .ad-card-pad { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Data table (Join requests). Scrolls sideways on a phone instead of squeezing the columns. */
+.ad-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ad-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; }
+.ad-table th { text-align: start; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ad-table td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: middle; }
+.ad-table tbody tr:first-child td { border-top: 0; }
+.ad-table tr.done td { opacity: .55; }
+.ad-table td.nowrap { white-space: nowrap; }
+.ad-table .ad-empty { text-align: start; padding: 24px 14px; color: var(--muted); }

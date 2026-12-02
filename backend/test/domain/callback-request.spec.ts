@@ -2,19 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { CallbackRequest } from '../../src/domain/entities/callback-request.entity';
 import { ValidationError } from '../../src/domain/errors/domain.errors';
 
-const base = { id: '1', patientName: '  Rami   Haddad ', contactName: ' Rana ', phone: '+961 3 123 456', permission: true, locale: 'ar' as const, now: new Date() };
+const base = { id: '1', patientName: '  Rami   Haddad ', condition: ' CDKL5   deficiency ', contactName: ' Rana ', phone: '+961 3 123 456', permission: true, locale: 'ar' as const, now: new Date() };
 
 describe('CallbackRequest (Join form)', () => {
   it('keeps tidy names and the number as written', () => {
     const r = CallbackRequest.create(base);
     expect(r.patientName).toBe('Rami Haddad');
     expect(r.contactName).toBe('Rana');
+    expect(r.condition).toBe('CDKL5 deficiency');
     expect(r.phone).toBe('+961 3 123 456');
   });
 
   it("needs the patient's name; the caller's name is optional", () => {
     expect(() => CallbackRequest.create({ ...base, patientName: ' ' })).toThrow(ValidationError);
     expect(CallbackRequest.create({ ...base, contactName: undefined }).contactName).toBe('');
+  });
+
+  it("needs the patient's condition", () => {
+    expect(() => CallbackRequest.create({ ...base, condition: ' ' })).toThrow(ValidationError);
+    expect(() => CallbackRequest.create({ ...base, condition: 'x'.repeat(201) })).toThrow(ValidationError);
   });
 
   it('needs permission to call', () => {

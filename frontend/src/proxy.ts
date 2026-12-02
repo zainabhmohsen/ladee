@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE } from "@/domain/locale";
 
 const ADMIN_COOKIE = "ladee_admin";
+/** Dashboard screens that are no longer shown (the overview, pages, directory, menu and texts). */
+const HIDDEN_ADMIN = /^\/admin(\/(pages|directory|menu|texts)(\/.*)?)?\/?$/;
 
 /** Old static-site files that moved. */
 const OLD_PAGES: Record<string, string> = {
@@ -19,7 +21,12 @@ export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   // Dashboard: no language; without a session cookie, go to sign in (the API still checks every call).
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
-    if (pathname === "/admin/login" || pathname === "/admin/publish" || req.cookies.has(ADMIN_COOKIE)) return NextResponse.next();
+    if (pathname === "/admin/login" || pathname === "/admin/publish") return NextResponse.next();
+    if (req.cookies.has(ADMIN_COOKIE)) {
+      // The dashboard keeps only Join requests (and "Edit the website"); its other screens go there.
+      if (HIDDEN_ADMIN.test(pathname)) return NextResponse.redirect(new URL("/admin/registry", req.url));
+      return NextResponse.next();
+    }
     const url = req.nextUrl.clone();
     url.pathname = "/admin/login";
     url.search = `?next=${encodeURIComponent(pathname)}`;

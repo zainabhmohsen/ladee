@@ -8,13 +8,14 @@ import { IdGenerator } from '../../ports/id-generator.port';
 
 export interface CallbackInput {
   patientName: string;
+  condition: string;
   contactName?: string;
   phone: string;
   permission: boolean;
   locale: Locale;
 }
 
-/** A family joins: they leave the patient's name and a phone number for the coordinator. Only once requests are switched on. */
+/** A family joins: they leave the patient's name, the condition and a phone number for the coordinator. Only once requests are switched on. */
 export class RequestCallbackUseCase {
   constructor(
     private readonly site: SiteRepository,

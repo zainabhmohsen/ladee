@@ -76,7 +76,7 @@ export class InMemoryCallbacks implements CallbackRequestRepository {
   readonly rows: CallbackRequest[] = [];
   readonly handled = new Map<string, Date | null>();
   async add(r: CallbackRequest) { this.rows.push(r); }
-  async list() { return this.rows.map((r) => ({ id: r.id, patientName: r.patientName, contactName: r.contactName, phone: r.phone, locale: r.locale, createdAt: r.createdAt, handledAt: this.handled.get(r.id) ?? null })); }
+  async list() { return this.rows.map((r) => ({ id: r.id, patientName: r.patientName, condition: r.condition, contactName: r.contactName, phone: r.phone, locale: r.locale, createdAt: r.createdAt, handledAt: this.handled.get(r.id) ?? null })); }
   async setHandled(id: string, at: Date | null) { if (!this.rows.some((r) => r.id === id)) return false; this.handled.set(id, at); return true; }
   async countOpen() { return this.rows.filter((r) => !this.handled.get(r.id)).length; }
 }

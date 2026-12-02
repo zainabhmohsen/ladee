@@ -5,6 +5,7 @@ export const CALLBACK_REQUEST_REPOSITORY = Symbol('CallbackRequestRepository');
 export interface CallbackRequestRow {
   id: string;
   patientName: string;
+  condition: string;
   contactName: string;
   phone: string;
   locale: string;

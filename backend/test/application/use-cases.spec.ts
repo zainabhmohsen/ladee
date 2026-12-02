@@ -72,7 +72,7 @@ describe('GetDirectory', () => {
 });
 
 describe('RequestCallback', () => {
-  const input = { patientName: 'Rami Haddad', contactName: 'Rana', phone: '03 123 456', permission: true, locale: 'en' as const };
+  const input = { patientName: 'Rami Haddad', condition: 'Dravet syndrome', contactName: 'Rana', phone: '03 123 456', permission: true, locale: 'en' as const };
 
   it('is refused while requests are closed', async () => {
     const saved = new InMemoryCallbacks();

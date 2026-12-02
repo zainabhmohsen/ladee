@@ -185,6 +185,8 @@ model GovernorateOnProvider {
 model CallbackRequest {
   id          String    @id @db.Uuid
   patientName String    @default("") @map("patient_name") @db.VarChar(120)
+  /// The patient's condition or diagnosis, as the family wrote it. Empty for requests sent before it was asked.
+  condition   String    @default("") @db.VarChar(200)
   /// Who filled in the form, when not the patient (parent, caregiver). Empty when not given.
   contactName String    @default("") @map("contact_name") @db.VarChar(120)
   phone       String    @db.VarChar(40)

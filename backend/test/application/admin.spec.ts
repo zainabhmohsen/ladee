@@ -120,7 +120,7 @@ describe('directory', () => {
 describe('call requests', () => {
   it('lists newest requests and ticks them off', async () => {
     const repo = new InMemoryCallbacks();
-    await repo.add(CallbackRequest.create({ id: 'r1', patientName: 'Rami', contactName: 'Rana', phone: '03 123 456', permission: true, locale: 'ar', now }));
+    await repo.add(CallbackRequest.create({ id: 'r1', patientName: 'Rami', condition: 'Dravet syndrome', contactName: 'Rana', phone: '03 123 456', permission: true, locale: 'ar', now }));
     const uc = new ManageRegistryUseCase(repo, new FixedClock(now));
     expect(await uc.countOpen()).toBe(1);
     await uc.setHandled('r1', true);

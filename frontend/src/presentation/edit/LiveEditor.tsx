@@ -7,6 +7,9 @@ import { admin } from "@/infrastructure/admin";
 import { clearEditorHint } from "@/shared/cookies";
 import { AlertIcon, ChevronIcon, GlobeIcon, MenuIcon, SearchIcon } from "../components/shell/icons";
 import { Logo } from "../components/shell/Logo";
+import { LeaveDialog, LinkDialog } from "./EditorDialogs";
+import { PagePicker } from "./PagePicker";
+import { styleHref } from "@/shared/styles";
 
 type Props = { locale: Locale; page: AdminPage; pages: AdminPageSummary[]; site: AdminSiteContent; admin: AdminUser };
 type Toast = { text: string; error?: boolean } | null;
@@ -87,6 +90,17 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
     setTimeout(() => setToast(null), error ? 7000 : 3000);
   };
 
+  // Opening a linked page goes through `go`, so unsaved changes still get the "save first?" card.
+  const knownSlugs = useRef(new Set(pages.map((p) => p.slug)));
+  const goRef = useRef<(href: string) => void>(() => {});
+  /** Opens the page a link points to for editing; false when it isn't a page of the site. */
+  const openLinked = (link: HTMLAnchorElement): boolean => {
+    const slug = slugOfLink(link.dataset.href ?? link.getAttribute("href") ?? "");
+    if (!slug || !knownSlugs.current.has(slug)) return false;
+    if (slug !== page.slug) goRef.current(editHref(locale, slug));
+    return true;
+  };
+
   // Prepare the body: open folded sections (remembering which were closed), keep pasted text plain,
   // and stop links from leaving the page. Ctrl/⌘-click on a site link opens that page for editing.
   useEffect(() => {
@@ -104,52 +118,86 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
       if (summary && root?.contains(summary)) e.preventDefault();
       if (!link) return;
       e.preventDefault();
-      if (e.metaKey || e.ctrlKey) {
-        const slug = slugOfLink(link.getAttribute("href") ?? "");
-        if (slug) window.location.assign(editHref(locale, slug));
-      }
+      if (e.metaKey || e.ctrlKey) openLinked(link);
     };
+    const onDouble = (e: MouseEvent) => {
+      const target = e.target as Element;
+      if (target.closest(".le-bar, .le-sheet, .ed-overlay")) return;
+      const link = target.closest("a");
+      if (!link || !openLinked(link)) return;
+      e.preventDefault();
+      window.getSelection()?.removeAllRanges();
+    };
+    // Say so on every link that leads to a page of the site.
+    document.querySelectorAll<HTMLAnchorElement>(".lh a, .lf a, .le-body a").forEach((a) => {
+      const slug = slugOfLink(a.dataset.href ?? a.getAttribute("href") ?? "");
+      if (slug && knownSlugs.current.has(slug)) a.title = "Double-click to open this page";
+    });
     const onPaste = (e: ClipboardEvent) => {
       if (!root?.contains(e.target as Node)) return;
       e.preventDefault();
       document.execCommand("insertText", false, e.clipboardData?.getData("text/plain") ?? "");
     };
     document.addEventListener("click", onClick, true);
+    document.addEventListener("dblclick", onDouble, true);
     document.addEventListener("paste", onPaste, true);
     return () => {
       document.body.classList.remove("le-on");
       document.removeEventListener("click", onClick, true);
+      document.removeEventListener("dblclick", onDouble, true);
       document.removeEventListener("paste", onPaste, true);
     };
   }, [locale]);
 
+  // The browser's own "leave site?" warning, for closing the tab with unsaved changes.
+  // Leaving through the editor's dialog turns it off first.
+  const leaving = useRef(false);
   useEffect(() => {
     if (!dirty) return;
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    const warn = (e: BeforeUnloadEvent) => {
+      if (!leaving.current) e.preventDefault();
+    };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  const go = (href: string) => {
-    if (dirty && !window.confirm("You have unsaved changes on this page. Leave without saving?")) return;
+  /** Where the editor wanted to go when there were unsaved changes (shows the "unsaved" dialog). */
+  const [leaveTo, setLeaveTo] = useState<string | null>(null);
+  const leave = (href: string) => {
+    leaving.current = true;
     setDirty(false);
     window.location.assign(href);
   };
+  const go = (href: string) => (dirty ? setLeaveTo(href) : leave(href));
+  goRef.current = go;
 
   const run = (command: string, value?: string) => {
     document.execCommand(command, false, value);
     markDirty();
   };
 
+  // The link dialog keeps the selected text, so the link lands on it after typing the address.
+  const [linkRange, setLinkRange] = useState<Range | null>(null);
   const addLink = () => {
-    const url = window.prompt("Link address: a site page like /treatments, or https://…, mailto:…, tel:…");
-    if (url === null) return;
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return say("First select the words that should become a link.", true);
+    setLinkRange(sel.getRangeAt(0).cloneRange());
+  };
+  const applyLink = (url: string): string | null => {
     const u = url.trim();
-    if (!/^(\/[a-z0-9-]*([?#][^\s"'<>]*)?|https:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+|tel:\+?[\d\s-]+)$/i.test(u)) return say("That link can't be used. Use /page-name, https://…, mailto: or tel:", true);
+    if (!/^(\/[a-z0-9-]*([?#][^\s"'<>]*)?|https:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+|tel:\+?[\d\s-]+)$/i.test(u)) return "Use a site page like /treatments, or an address starting with https://, mailto: or tel:";
+    const sel = window.getSelection();
+    if (linkRange && sel) {
+      sel.removeAllRanges();
+      sel.addRange(linkRange);
+    }
     run("createLink", u);
+    setLinkRange(null);
+    return null;
   };
 
-  const save = async () => {
+  /** Saves everything changed on the page; true when all of it was saved. */
+  const save = async (): Promise<boolean> => {
     setSaving(true);
     try {
       const jobs: Promise<unknown>[] = [];
@@ -185,16 +233,19 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
       }
       if (!jobs.length) {
         setDirty(false);
-        return say("Nothing to save");
+        say("Nothing to save");
+        return true;
       }
       const results = await Promise.allSettled(jobs);
       const failed = results.find((r) => r.status === "rejected") as PromiseRejectedResult | undefined;
       await admin.publish().catch(() => {});
-      if (failed) say(failed.reason instanceof Error ? failed.reason.message : "Some changes were not saved", true);
-      else {
-        setDirty(false);
-        say(`Saved · live in ${LANGUAGE_NAMES[locale]}`);
+      if (failed) {
+        say(failed.reason instanceof Error ? failed.reason.message : "Some changes were not saved", true);
+        return false;
       }
+      setDirty(false);
+      say(`Saved · live in ${LANGUAGE_NAMES[locale]}`);
+      return true;
     } finally {
       setSaving(false);
     }
@@ -206,29 +257,30 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
     window.location.assign(liveHref(locale, page.path));
   };
 
-  const pageTitle = (p: AdminPageSummary) => p.titles[locale] || p.titles.en || p.slug;
+  // Short page names (the ones used in menus and back links) read better than long headings.
+  const menuName = new Map(header.map((l) => [slugOfLink(l.href), l.label[locale]]));
+  const pageTitle = (p: AdminPageSummary) =>
+    menuName.get(p.slug) || texts.get(`return:${p.path}`)?.[locale] || p.titles[locale] || p.titles.en || p.slug;
+  const menuOrder = header.map((l) => slugOfLink(l.href));
   const navProps = (l: AdminNavLink) => ({ id: `nav:${l.id}`, value: l.label[locale], onInput: markDirty });
 
   return (
     <>
-      <link rel="stylesheet" href={`/styles/${page.styleProfile}.css`} precedence="default" />
-      <link rel="stylesheet" href="/styles/site-chrome.css" precedence="default" />
-      <link rel="stylesheet" href="/styles/edit-mode.css" precedence="default" />
+      <link rel="stylesheet" href={styleHref(page.styleProfile)} precedence="default" />
+      <link rel="stylesheet" href={styleHref("site-chrome")} precedence="default" />
+      <link rel="stylesheet" href={styleHref("edit-mode")} precedence="default" />
 
       {/* ---------- editing bar */}
       <div className="le-bar" dir="ltr" lang="en" role="toolbar" aria-label="Editing">
         <div className="le-group le-where">
           <span className="le-badge">✎ Editing</span>
-          <label className="le-select">
-            <span className="le-sr">Page</span>
-            <select value={page.slug} onChange={(e) => go(editHref(locale, e.target.value))}>
-              {pages.map((p) => (
-                <option key={p.slug} value={p.slug}>
-                  {pageTitle(p)}
-                </option>
-              ))}
-            </select>
-          </label>
+          <PagePicker
+            locale={locale}
+            current={page.slug}
+            menu={menuOrder.filter((x): x is string => !!x)}
+            pages={pages.map((p) => ({ slug: p.slug, name: pageTitle(p), detail: p.titles[locale] || p.titles.en || "" }))}
+            onPick={(slug) => go(editHref(locale, slug))}
+          />
           <div className="le-langs" role="group" aria-label="Language">
             {LOCALES.map((l) => (
               <button key={l} type="button" lang={l} aria-pressed={l === locale} onClick={() => l !== locale && go(editHref(l, page.slug))}>
@@ -247,7 +299,7 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
         </div>
         <div className="le-group le-actions">
           <span className={dirty ? "le-state dirty" : "le-state"}>{dirty ? "Unsaved changes" : "Saved"}</span>
-          <button type="button" className="le-save" disabled={!dirty || saving} onClick={save}>
+          <button type="button" className="le-save" disabled={!dirty || saving} onClick={() => void save()}>
             {saving ? "Saving…" : "Save"}
           </button>
           <button type="button" className="le-more" aria-expanded={moreOpen} aria-label="More" onClick={() => setMoreOpen((o) => !o)}>
@@ -259,10 +311,9 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
         <div className="le-sheet" dir="ltr" lang="en" role="menu">
           <div className="le-sheet-who">Signed in as {me.email}</div>
           <a role="menuitem" href={liveHref(locale, page.path)} target="_blank" rel="noreferrer">View this page live ↗</a>
-          <a role="menuitem" href="/admin" onClick={(e) => { e.preventDefault(); go("/admin"); }}>Dashboard: directory, registry calls, all texts</a>
-          <a role="menuitem" href={`/admin/pages/${page.slug}`} onClick={(e) => { e.preventDefault(); go(`/admin/pages/${page.slug}`); }}>Advanced: edit this page&apos;s HTML</a>
+          <a role="menuitem" href="/admin/registry" onClick={(e) => { e.preventDefault(); go("/admin/registry"); }}>Join requests</a>
           <button role="menuitem" type="button" onClick={signOut}>Sign out</button>
-          <p className="le-sheet-tip">Tip: click any text to change it. Ctrl/⌘-click a link to open that page for editing.</p>
+          <p className="le-sheet-tip">Tip: click any text to change it. Double-click a menu item or link to open that page for editing.</p>
         </div>
       )}
 
@@ -275,7 +326,7 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
           {/* ---------- header (same markup as the live site, labels editable) */}
           <header className="lh">
             <div className="lh-bar">
-              <a className="lh-brand" href="#">
+              <a className="lh-brand" href="#" data-href="/">
                 <Logo />
                 <span className="lh-brand-text">
                   <strong>LADEE</strong>
@@ -287,7 +338,7 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
                   <SearchIcon />
                   <Editable className="lh-search-label" id="text:search.title" value={t("search.title")} onInput={markDirty} />
                 </span>
-                <a className="lh-emergency" href="#">
+                <a className="lh-emergency" href="#" data-href="/seizure-safety-plan">
                   <AlertIcon />
                   <Editable id="text:nav.emergency" value={t("nav.emergency")} onInput={markDirty} />
                 </a>
@@ -299,7 +350,7 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
                 </span>
                 <div className="lh-actions">
                   {header.filter((l) => l.style !== "plain").map((l) => (
-                    <a key={l.id} className={`lh-pill lh-pill-${l.style}`} href="#">
+                    <a key={l.id} className={`lh-pill lh-pill-${l.style}`} href="#" data-href={l.href}>
                       <Editable {...navProps(l)} />
                     </a>
                   ))}
@@ -312,7 +363,7 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
             <nav className="lh-nav">
               <div className="lh-nav-inner">
                 {header.filter((l) => l.style === "plain").map((l) => (
-                  <a key={l.id} className="lh-link" href="#" aria-current={slugOfLink(l.href) === page.slug ? "page" : undefined}>
+                  <a key={l.id} className="lh-link" href="#" data-href={l.href} aria-current={slugOfLink(l.href) === page.slug ? "page" : undefined}>
                     <Editable {...navProps(l)} />
                   </a>
                 ))}
@@ -321,7 +372,7 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
             <div className={menuOpen ? "lh-panel lh-panel-open" : "lh-panel"} hidden={!menuOpen}>
               <nav className="lh-panel-links">
                 {header.filter((l) => l.style === "plain").map((l) => (
-                  <a key={l.id} className="lh-panel-link" href="#">
+                  <a key={l.id} className="lh-panel-link" href="#" data-href={l.href}>
                     <Editable {...navProps(l)} />
                   </a>
                 ))}
@@ -335,7 +386,7 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
           <footer className="lf">
             <div className="lf-inner">
               <div className="lf-top">
-                <a className="lf-brand" href="#">
+                <a className="lf-brand" href="#" data-href="/">
                   <Logo />
                   <span className="lf-brand-text">
                     <strong>LADEE</strong>
@@ -344,7 +395,7 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
                 </a>
                 <nav className="lf-links">
                   {footer.map((l) => (
-                    <a key={l.id} href="#">
+                    <a key={l.id} href="#" data-href={l.href}>
                       <Editable {...navProps(l)} />
                     </a>
                   ))}
@@ -360,6 +411,18 @@ export function LiveEditor({ locale, page, pages, site, admin: me }: Props) {
           </footer>
         </>
       )}
+
+      {leaveTo && (
+        <LeaveDialog
+          saving={saving}
+          onSaveAndGo={async () => {
+            if (await save()) leave(leaveTo);
+          }}
+          onDiscard={() => leave(leaveTo)}
+          onStay={() => setLeaveTo(null)}
+        />
+      )}
+      {linkRange && <LinkDialog onApply={applyLink} onCancel={() => setLinkRange(null)} />}
 
       {toast && (
         <div className={toast.error ? "le-toast error" : "le-toast"} role="status" dir="ltr">

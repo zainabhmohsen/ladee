@@ -9,7 +9,7 @@ export class PrismaCallbackRequestRepository implements CallbackRequestRepositor
 
   async add(r: CallbackRequest): Promise<void> {
     await this.db.callbackRequest.create({
-      data: { id: r.id, patientName: r.patientName, contactName: r.contactName, phone: r.phone, locale: r.locale, createdAt: r.createdAt },
+      data: { id: r.id, patientName: r.patientName, condition: r.condition, contactName: r.contactName, phone: r.phone, locale: r.locale, createdAt: r.createdAt },
     });
   }
 

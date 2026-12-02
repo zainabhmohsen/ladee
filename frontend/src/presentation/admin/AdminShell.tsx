@@ -9,21 +9,20 @@ import { AdminApiError } from "@/infrastructure/api/api-admin-repository";
 import { Icon, Mark } from "./icons";
 import { ToastProvider } from "./Toast";
 
-const NAV = [
-  { href: "/admin", label: "Overview", short: "Home", icon: Icon.home, tab: true },
-  { href: "/admin/pages", label: "Pages", short: "Pages", icon: Icon.pages, tab: true },
-  { href: "/admin/directory", label: "Care directory", short: "Directory", icon: Icon.directory, tab: true },
-  { href: "/admin/registry", label: "Join requests", short: "Joins", icon: Icon.phone, tab: true },
-  { href: "/admin/menu", label: "Menu", short: "Menu", icon: Icon.menu, tab: false },
-  { href: "/admin/texts", label: "Site texts", short: "Texts", icon: Icon.text, tab: false },
-];
+/**
+ * The dashboard only shows Join requests; everything else is changed in "Edit the website".
+ * (The older Pages, Care directory, Menu and Site texts screens are kept in the code but not
+ * linked: src/proxy.ts sends their addresses here.)
+ */
+const NAV = [{ href: "/admin/registry", label: "Join requests", short: "Joins", icon: Icon.phone, tab: true }];
+const EDIT_SITE = "/ar/edit";
 
 const UserContext = createContext<AdminUser | null>(null);
 export const useAdminUser = () => useContext(UserContext);
 
 function Brand() {
   return (
-    <a className="ad-brand" href="/admin" style={{ textDecoration: "none" }}>
+    <a className="ad-brand" href="/admin/registry" style={{ textDecoration: "none" }}>
       <Mark />
       <span>
         <strong>LADEE</strong>
@@ -83,7 +82,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </a>
               ))}
             </nav>
-            <a className="ad-edit-site" href="/ar/edit">✎ Edit the website</a>
+            <a className="ad-edit-site" href={EDIT_SITE}>✎ Edit the website</a>
             <div className="ad-side-foot">
               <a href="/ar" target="_blank" rel="noreferrer">
                 View the site ↗
@@ -97,7 +96,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <div className={open ? "ad-scrim open" : "ad-scrim"} onClick={() => setOpen(false)} aria-hidden="true" />
           <div className="ad-main">
             <header className="ad-topbar">
-              <a className="ad-topbar-brand" href="/admin" onClick={go("/admin")}>
+              <a className="ad-topbar-brand" href="/admin/registry" onClick={go("/admin/registry")}>
                 <Mark />
                 <span>
                   <strong>LADEE</strong>
@@ -116,6 +115,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   <span>{short}</span>
                 </a>
               ))}
+              <a href={EDIT_SITE}>
+                <Icon.pages />
+                <span>Edit site</span>
+              </a>
               <button type="button" aria-expanded={open} aria-current={moreActive ? "page" : undefined} onClick={() => setOpen(true)}>
                 <Icon.burger />
                 <span>More</span>
