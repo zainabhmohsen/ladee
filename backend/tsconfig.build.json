@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": ["node_modules", "dist", "test", "src/infrastructure/database/seed", "src/infrastructure/database/create-admin.ts"]
+}

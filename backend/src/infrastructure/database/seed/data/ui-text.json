@@ -1,0 +1,232 @@
+{
+ "site.fullName": {
+  "ar": "التحالف اللبناني للاعتلالات الدماغية النمائية والصرعية",
+  "en": "Lebanese Alliance for Developmental & Epileptic Encephalopathies",
+  "fr": "Alliance libanaise pour les encéphalopathies développementales et épileptiques"
+ },
+ "site.footerNote": {
+  "ar": "نسخة تجريبية • معلومات للتثقيف فقط • لا تغني عن استشارة الفريق المعالج",
+  "en": "Prototype • Educational information only • Not a substitute for the treating team",
+  "fr": "Prototype • Information éducative uniquement • Ne remplace pas l’équipe soignante"
+ },
+ "gate.title": {
+  "en": "Choose your language",
+  "ar": "Choose your language",
+  "fr": "Choose your language"
+ },
+ "gate.subtitle": {
+  "en": "اختر لغتك • Choose your language • Choisissez votre langue",
+  "ar": "اختر لغتك • Choose your language • Choisissez votre langue",
+  "fr": "اختر لغتك • Choose your language • Choisissez votre langue"
+ },
+ "nav.menu": {
+  "en": "Menu",
+  "ar": "القائمة",
+  "fr": "Menu"
+ },
+ "nav.emergency": {
+  "en": "Seizure first aid",
+  "ar": "إسعافات النوبات",
+  "fr": "Premiers secours"
+ },
+ "nav.language": {
+  "en": "Language",
+  "ar": "اللغة",
+  "fr": "Langue"
+ },
+ "search.title": {
+  "en": "Search the site",
+  "ar": "البحث في الموقع",
+  "fr": "Rechercher sur le site"
+ },
+ "search.placeholder": {
+  "en": "Search medications, providers, or topics",
+  "ar": "ابحثوا عن دواء أو اختصاصي أو موضوع",
+  "fr": "Rechercher un médicament, un professionnel ou un sujet"
+ },
+ "search.close": {
+  "en": "Close",
+  "ar": "إغلاق",
+  "fr": "Fermer"
+ },
+ "search.none": {
+  "en": "No matches found.",
+  "ar": "لم نجد نتائج مطابقة.",
+  "fr": "Aucun résultat."
+ },
+ "search.loading": {
+  "en": "Loading search…",
+  "ar": "جارٍ تحميل البحث…",
+  "fr": "Chargement de la recherche…"
+ },
+ "search.failed": {
+  "en": "Search could not load. Please try again.",
+  "ar": "تعذّر تحميل البحث. حاولوا مرة أخرى.",
+  "fr": "La recherche n’a pas pu se charger. Réessayez."
+ },
+ "search.tooShort": {
+  "en": "Type at least two characters.",
+  "ar": "أدخلوا حرفين على الأقل.",
+  "fr": "Saisissez au moins deux caractères."
+ },
+ "search.results": {
+  "en": "Search results",
+  "ar": "نتائج البحث",
+  "fr": "Résultats de recherche"
+ },
+ "search.count": {
+  "en": "results",
+  "ar": "نتيجة",
+  "fr": "résultats"
+ },
+ "search.kind.guide": {
+  "en": "Guide",
+  "ar": "دليل إرشادي",
+  "fr": "Guide"
+ },
+ "search.kind.directory": {
+  "en": "Directory",
+  "ar": "دليل الخدمات",
+  "fr": "Annuaire"
+ },
+ "search.kind.provider": {
+  "en": "Provider",
+  "ar": "مقدّم خدمة",
+  "fr": "Prestataire"
+ },
+ "dir.search": {
+  "en": "Search providers",
+  "ar": "البحث عن مقدمي الخدمات",
+  "fr": "Rechercher un prestataire"
+ },
+ "dir.placeholder": {
+  "en": "Name, service, location, telephone or email",
+  "ar": "الاسم أو الخدمة أو المكان أو الهاتف أو البريد الإلكتروني",
+  "fr": "Nom, service, lieu, téléphone ou e-mail"
+ },
+ "dir.filter": {
+  "en": "Filter by governorate",
+  "ar": "تصفية بحسب المحافظة",
+  "fr": "Filtrer par gouvernorat"
+ },
+ "dir.all": {
+  "en": "All governorates",
+  "ar": "جميع المحافظات",
+  "fr": "Tous les gouvernorats"
+ },
+ "dir.services": {
+  "en": "Services",
+  "ar": "الخدمات",
+  "fr": "Services"
+ },
+ "dir.location": {
+  "en": "Location",
+  "ar": "الموقع",
+  "fr": "Lieu"
+ },
+ "dir.phone": {
+  "en": "Telephone",
+  "ar": "الهاتف",
+  "fr": "Téléphone"
+ },
+ "dir.email": {
+  "en": "Email",
+  "ar": "البريد الإلكتروني",
+  "fr": "E-mail"
+ },
+ "dir.website": {
+  "en": "Website",
+  "ar": "الموقع الإلكتروني",
+  "fr": "Site internet"
+ },
+ "dir.officialListing": {
+  "en": "Ministry of Public Health listing",
+  "ar": "دليل وزارة الصحة العامة",
+  "fr": "Fiche du ministère de la Santé publique"
+ },
+ "dir.notes": {
+  "en": "Service information",
+  "ar": "معلومات عن الخدمة",
+  "fr": "Informations sur le service"
+ },
+ "dir.previous": {
+  "en": "Previous",
+  "ar": "السابق",
+  "fr": "Précédent"
+ },
+ "dir.next": {
+  "en": "Next",
+  "ar": "التالي",
+  "fr": "Suivant"
+ },
+ "dir.page": {
+  "en": "Page",
+  "ar": "الصفحة",
+  "fr": "Page"
+ },
+ "dir.of": {
+  "en": "of",
+  "ar": "من",
+  "fr": "sur"
+ },
+ "dir.count": {
+  "en": "providers",
+  "ar": "مقدم خدمة",
+  "fr": "prestataires"
+ },
+ "dir.empty": {
+  "en": "No matching providers.",
+  "ar": "لا توجد نتائج مطابقة.",
+  "fr": "Aucun résultat."
+ },
+ "dir.back": {
+  "en": "← Back to all services",
+  "ar": "العودة إلى جميع الخدمات ←",
+  "fr": "← Retour à tous les services"
+ },
+ "dir.sourceBack": {
+  "en": "← Back",
+  "ar": "العودة ←",
+  "fr": "← Retour"
+ },
+ "dir.browseAll": {
+  "en": "Browse all services",
+  "ar": "تصفّحوا جميع الخدمات",
+  "fr": "Voir tous les services"
+ },
+ "dir.websiteLink": {
+  "en": "Open website",
+  "ar": "افتح الموقع",
+  "fr": "Ouvrir le site"
+ },
+ "registry.sent": {
+  "en": "Thank you. The study coordinator will call you soon.",
+  "ar": "شكرًا لكم. سيتصل بكم منسّق الدراسة قريبًا.",
+  "fr": "Merci. Le coordinateur de l’étude vous appellera bientôt."
+ },
+ "registry.send": {
+  "en": "Request a call",
+  "ar": "اطلبوا اتصالًا",
+  "fr": "Demandez un appel"
+ },
+ "registry.failed": {
+  "en": "We could not send your request. Please try again.",
+  "ar": "تعذّر إرسال طلبكم. حاولوا مرة أخرى.",
+  "fr": "Votre demande n’a pas pu être envoyée. Réessayez."
+ },
+ "registry.check": {
+  "en": "Please add the patient’s name, a phone number and your permission to be called.",
+  "ar": "يرجى إدخال اسم المريض ورقم الهاتف والموافقة على الاتصال.",
+  "fr": "Indiquez le nom du patient, un numéro de téléphone et votre accord pour être appelé."
+ },
+ "condition.readAbout": {
+  "en": "Read about",
+  "ar": "اقرأوا عن",
+  "fr": "En savoir plus sur"
+ },
+ "registry.patientName": {
+  "en": "Patient’s name",
+  "ar": "اسم المريض",
+  "fr": "Nom du patient"
+ }
+}

@@ -1,0 +1,209 @@
+// LADEE site content. Every reader-facing text exists in Arabic, English and French:
+// long texts (pages) in a translation table, short labels as three columns (…En, …Ar, …Fr).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Locale {
+  ar
+  en
+  fr
+}
+
+enum PageLayout {
+  /// Normal page with the site header and footer.
+  site
+  /// A sheet meant for printing, without header or footer.
+  printable
+}
+
+enum NavArea {
+  header
+  footer
+}
+
+enum NavStyle {
+  plain
+  join
+  donate
+}
+
+model Page {
+  id           String            @id @db.Uuid
+  /// Path on the site without the language: "home" is "/", "treatments" is "/treatments".
+  slug         String            @unique @db.VarChar(80)
+  layout       PageLayout        @default(site)
+  /// Which stylesheet in frontend/public/styles the page uses.
+  styleProfile String            @default("standard") @map("style_profile") @db.VarChar(40)
+  /// CSS classes on the page's <main> element.
+  mainClass    String            @default("page") @map("main_class") @db.VarChar(120)
+  published    Boolean           @default(true)
+  createdAt    DateTime          @map("created_at")
+  updatedAt    DateTime          @map("updated_at")
+  translations PageTranslation[]
+
+  @@map("pages")
+}
+
+model PageTranslation {
+  id        String   @id @db.Uuid
+  pageId    String   @map("page_id") @db.Uuid
+  page      Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  locale    Locale
+  title     String   @db.VarChar(300)
+  /// The page body (inside <main>). Links to other pages are written without the language ("/treatments").
+  html      String
+  /// Headings and their text, worked out from `html` when it is saved; used by site search.
+  sections  Json
+  updatedAt DateTime @map("updated_at")
+
+  @@unique([pageId, locale])
+  @@map("page_translations")
+}
+
+model NavLink {
+  id        String   @id @db.Uuid
+  area      NavArea
+  href      String   @db.VarChar(300)
+  style     NavStyle @default(plain)
+  sortOrder Int      @map("sort_order")
+  labelEn   String   @map("label_en") @db.VarChar(120)
+  labelAr   String   @map("label_ar") @db.VarChar(120)
+  labelFr   String   @map("label_fr") @db.VarChar(120)
+
+  @@index([area, sortOrder])
+  @@map("nav_links")
+}
+
+/// Short words used by the site's own parts (search box, directory, language gate, back links).
+model UiText {
+  key String @id @db.VarChar(120)
+  en  String
+  ar  String
+  fr  String
+
+  @@map("ui_texts")
+}
+
+model Setting {
+  key   String @id @db.VarChar(80)
+  value Json
+
+  @@map("settings")
+}
+
+model ProviderCategory {
+  /// e.g. "epilepsy-directory"; also the #anchor of its list on /services.
+  key       String                    @id @db.VarChar(80)
+  sortOrder Int                       @map("sort_order")
+  nameEn    String                    @map("name_en") @db.VarChar(200)
+  nameAr    String                    @map("name_ar") @db.VarChar(200)
+  nameFr    String                    @map("name_fr") @db.VarChar(200)
+  providers ProviderCategoryOnProvider[]
+
+  @@map("provider_categories")
+}
+
+model Governorate {
+  key       String                   @id @db.VarChar(80)
+  sortOrder Int                      @map("sort_order")
+  nameEn    String                   @map("name_en") @db.VarChar(120)
+  nameAr    String                   @map("name_ar") @db.VarChar(120)
+  nameFr    String                   @map("name_fr") @db.VarChar(120)
+  providers GovernorateOnProvider[]
+
+  @@map("governorates")
+}
+
+model Provider {
+  id              String                       @id @db.Uuid
+  /// The directory's own reference, e.g. "P0001"; used in links (?provider=P0001).
+  code            String                       @unique @db.VarChar(20)
+  name            String                       @db.VarChar(300)
+  /// What the list sorts by: the family name for doctors, else the name.
+  sortName        String                       @map("sort_name") @db.VarChar(300)
+  aliases         String[]
+  serviceTexts    String[]                     @map("service_texts")
+  /// Places as shown to readers.
+  locations       String[]
+  /// Places as written in the source list; searched but not shown.
+  searchLocations String[]                     @map("search_locations")
+  regions         String[]
+  phones          String[]
+  phoneNotes      String[]                     @map("phone_notes")
+  emails          String[]
+  websites        String[]
+  notesEn         String[]                     @map("notes_en")
+  notesAr         String[]                     @map("notes_ar")
+  notesFr         String[]                     @map("notes_fr")
+  /// Show only the website (for national lists that are just a link).
+  websiteOnly     Boolean                      @default(false) @map("website_only")
+  /// The website is the Ministry of Public Health listing.
+  officialListing Boolean                      @default(false) @map("official_listing")
+  published       Boolean                      @default(true)
+  createdAt       DateTime                     @map("created_at")
+  updatedAt       DateTime                     @map("updated_at")
+  categories      ProviderCategoryOnProvider[]
+  governorates    GovernorateOnProvider[]
+
+  @@map("providers")
+}
+
+model ProviderCategoryOnProvider {
+  providerId  String           @map("provider_id") @db.Uuid
+  provider    Provider         @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  categoryKey String           @map("category_key") @db.VarChar(80)
+  category    ProviderCategory @relation(fields: [categoryKey], references: [key], onDelete: Cascade)
+  /// The first category is the provider's main one (search links there).
+  position    Int
+
+  @@id([providerId, categoryKey])
+  @@index([categoryKey])
+  @@map("provider_category_links")
+}
+
+model GovernorateOnProvider {
+  providerId     String      @map("provider_id") @db.Uuid
+  provider       Provider    @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  governorateKey String      @map("governorate_key") @db.VarChar(80)
+  governorate    Governorate @relation(fields: [governorateKey], references: [key], onDelete: Cascade)
+  position       Int
+
+  @@id([providerId, governorateKey])
+  @@map("provider_governorate_links")
+}
+
+/// A family asking the registry coordinator to call them (from the Join form).
+/// Personal data: the patient's name, optionally the caller's name, and a phone number.
+model CallbackRequest {
+  id          String    @id @db.Uuid
+  patientName String    @default("") @map("patient_name") @db.VarChar(120)
+  /// Who filled in the form, when not the patient (parent, caregiver). Empty when not given.
+  contactName String    @default("") @map("contact_name") @db.VarChar(120)
+  phone       String    @db.VarChar(40)
+  locale      Locale
+  createdAt   DateTime  @map("created_at")
+  handledAt   DateTime? @map("handled_at")
+
+  @@index([createdAt])
+  @@map("callback_requests")
+}
+
+/// Someone who may change the site's content. Made with `npm run admin:create`; there is no sign-up.
+model Admin {
+  id           String    @id @db.Uuid
+  email        String    @unique @db.VarChar(254)
+  name         String    @db.VarChar(80)
+  passwordHash String    @map("password_hash")
+  createdAt    DateTime  @map("created_at")
+  lastLoginAt  DateTime? @map("last_login_at")
+
+  @@map("admins")
+}

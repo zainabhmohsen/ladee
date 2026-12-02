@@ -1,0 +1,21 @@
+/* Style profile "printable": clinic-visit-summary.html, school-caregiver-handover.html. Imported from the original static site (Nov 27 version); edit with care, pages rely on it. */
+/* printable-tools.css */
+body { font: 1rem/1.45 system-ui, sans-serif; color: #172627; background: #f2f7f6; margin: 0; }
+article { max-width: 45rem; margin: 1rem auto; padding: clamp(1rem, 5vw, 2.75rem); background: white; }
+.actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .7rem; margin-bottom: 1.5rem; }
+button, a { color: #064c51; }
+button { padding: .45rem; font: inherit; cursor: pointer; }
+header h1 { font-size: 1.65rem; margin-block: .3rem; }
+section { margin-block: .75rem; break-inside: avoid; }
+section h2 { font-size: 1rem; margin: 0; }
+.lines { height: 2.55rem; border-bottom: 1px solid #687778; position: relative; }
+.lines::after { content: ''; position: absolute; inset: 50% 0 auto; border-top: 1px solid #687778; }
+section:nth-of-type(-n+2) .lines { height: 1.2rem; }
+section:nth-of-type(-n+2) .lines::after { display: none; }
+@page { size: A4; margin: 15mm; }
+@media print {
+ body { background: white; }
+ .actions { display: none; }
+ article { max-width: none; margin: 0; padding: 0; }
+}
+

@@ -1,0 +1,92 @@
+{
+ "/": {
+  "en": "Home",
+  "ar": "الصفحة الرئيسية",
+  "fr": "l’accueil"
+ },
+ "/start-here": {
+  "en": "Newly Diagnosed",
+  "ar": "دليل التشخيص الجديد",
+  "fr": "Nouveau diagnostic"
+ },
+ "/services": {
+  "en": "Find Care & Support",
+  "ar": "الرعاية والدعم",
+  "fr": "Soins et soutien"
+ },
+ "/resources": {
+  "en": "Resources",
+  "ar": "الموارد",
+  "fr": "Ressources"
+ },
+ "/treatments": {
+  "en": "Treatments & Trials",
+  "ar": "العلاجات والتجارب السريرية",
+  "fr": "Traitements et essais"
+ },
+ "/transition-to-adult-care": {
+  "en": "Preparing for Adult Care",
+  "ar": "الاستعداد لرعاية البالغين",
+  "fr": "Préparer les soins pour adultes"
+ },
+ "/next-steps": {
+  "en": "Plan the Next Steps",
+  "ar": "الخطوات التالية",
+  "fr": "Prochaines étapes"
+ },
+ "/diagnosis-guide": {
+  "en": "Understand the Diagnosis",
+  "ar": "فهم التشخيص",
+  "fr": "Comprendre le diagnostic"
+ },
+ "/genetic-testing-guide": {
+  "en": "Understanding Genetic Testing",
+  "ar": "فهم الفحوص الوراثية",
+  "fr": "Comprendre les tests génétiques"
+ },
+ "/development-beyond-seizures": {
+  "en": "Development Beyond Seizures",
+  "ar": "النموّ إلى ما بعد النوبات",
+  "fr": "Le développement au-delà des crises"
+ },
+ "/condition-explorer": {
+  "en": "Explore DEE Conditions",
+  "ar": "استكشاف حالات الاعتلال الدماغي",
+  "fr": "Explorer les diagnostics d’EED"
+ },
+ "/family-support": {
+  "en": "Family Resources",
+  "ar": "موارد العائلات",
+  "fr": "Ressources pour les familles"
+ },
+ "/families": {
+  "en": "For Families",
+  "ar": "للعائلات",
+  "fr": "Pour les familles"
+ },
+ "/medical-services": {
+  "en": "Medical Specialists",
+  "ar": "الاختصاصيون الطبيون",
+  "fr": "Spécialistes médicaux"
+ },
+ "/specialists": {
+  "en": "Find Appropriate Specialists",
+  "ar": "البحث عن اختصاصيين",
+  "fr": "Trouver un spécialiste"
+ },
+ "/therapies-schools": {
+  "en": "Therapies & Schools",
+  "ar": "العلاجات والمدارس",
+  "fr": "Thérapies et écoles"
+ },
+ "/equipment-assistive-technology": {
+  "en": "Equipment & Assistive Technology",
+  "ar": "المعدات والتقنيات المساندة",
+  "fr": "Équipements et aides techniques"
+ },
+ "/registry": {
+  "en": "the registry",
+  "ar": "السجلّ",
+  "fr": "registre"
+ }
+}

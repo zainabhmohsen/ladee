@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420">
+<rect width="1100" height="420" rx="32" fill="#f7fbfa"/>
+<text x="55" y="58" fill="#153b43" font-family="Arial" font-size="26" font-weight="700">كيف يمكن أن يعمل العلاج الموجّه للجينات</text>
+<text x="55" y="88" fill="#667b77" font-family="Arial" font-size="16">رسم توضيحي مبسّط؛ تختلف آليات العلاجات.</text>
+<!-- 1 -->
+<g transform="translate(70 135)">
+<circle cx="95" cy="95" r="74" fill="#e7f4f0"/><path d="M65 35 C125 65 125 125 65 155 C5 185 5 235 65 260" stroke="#ef725f" stroke-width="8" fill="none"/><path d="M125 35 C65 65 65 125 125 155 C185 185 185 235 125 260" stroke="#185c5b" stroke-width="6" fill="none" opacity=".85"/>
+<text x="95" y="205" text-anchor="middle" fill="#173f46" font-family="Arial" font-size="18" font-weight="700">١. السبب الوراثي</text><text x="95" y="230" text-anchor="middle" fill="#6b7d79" font-family="Arial" font-size="14">مثل فقدان وظيفة SCN1A</text></g>
+<!-- arrow -->
+<path d="M275 230 H360" stroke="#9bbab3" stroke-width="5"/><path d="M360 230 l-16 -11 v22z" fill="#9bbab3"/>
+<!-- 2 -->
+<g transform="translate(370 135)"><circle cx="95" cy="95" r="74" fill="#f3ecfb"/><circle cx="95" cy="95" r="48" fill="#7657a6" opacity=".16"/><circle cx="95" cy="95" r="30" fill="#7657a6"/><path d="M45 50 C68 25 120 25 145 50" stroke="#7657a6" stroke-width="5" fill="none"/><text x="95" y="205" text-anchor="middle" fill="#173f46" font-family="Arial" font-size="18" font-weight="700">٢. العلاج الموجّه</text><text x="95" y="230" text-anchor="middle" fill="#6b7d79" font-family="Arial" font-size="14">علاج RNA أو تنظيم الجينات</text></g>
+<path d="M575 230 H660" stroke="#9bbab3" stroke-width="5"/><path d="M660 230 l-16 -11 v22z" fill="#9bbab3"/>
+<!-- 3 -->
+<g transform="translate(675 135)"><circle cx="95" cy="95" r="74" fill="#fff3df"/><rect x="55" y="52" width="80" height="85" rx="16" fill="#f1bc57"/><path d="M75 92 h40 M95 72 v40" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text x="95" y="205" text-anchor="middle" fill="#173f46" font-family="Arial" font-size="18" font-weight="700">٣. بروتين وظيفي أكثر</text><text x="95" y="230" text-anchor="middle" fill="#6b7d79" font-family="Arial" font-size="14">التأثير البيولوجي المنشود</text></g>
+<path d="M880 230 H965" stroke="#9bbab3" stroke-width="5"/><path d="M965 230 l-16 -11 v22z" fill="#9bbab3"/>
+<!-- 4 -->
+<g transform="translate(900 135)"><circle cx="95" cy="95" r="74" fill="#eaf2fb"/><path d="M45 98 C65 45 105 45 130 95 C152 140 118 160 95 132 C72 160 38 140 45 98z" fill="#4f80b8" opacity=".85"/><circle cx="76" cy="88" r="6" fill="#fff"/><circle cx="112" cy="88" r="6" fill="#fff"/><text x="95" y="205" text-anchor="middle" fill="#173f46" font-family="Arial" font-size="18" font-weight="700">٤. فائدة سريرية؟</text><text x="95" y="230" text-anchor="middle" fill="#6b7d79" font-family="Arial" font-size="14">يجب إثباتها بالتجارب السريرية</text></g>
+</svg>

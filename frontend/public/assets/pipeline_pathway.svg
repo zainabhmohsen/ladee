@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="330" viewBox="0 0 1100 330">
+<rect width="1100" height="330" rx="32" fill="#112f3b"/>
+<text x="55" y="55" fill="#ffffff" font-family="Arial" font-size="26" font-weight="700">From laboratory idea to an approved treatment</text>
+<text x="55" y="84" fill="#bcd5d1" font-family="Arial" font-size="15">A simplified development pathway. Many investigational therapies do not reach approval.</text>
+<line x1="125" y1="175" x2="975" y2="175" stroke="#52726f" stroke-width="7" stroke-linecap="round"/>
+<g font-family="Arial" text-anchor="middle">
+ <g transform="translate(135 175)"><circle r="35" fill="#4e7d76"/><text y="6" fill="#fff" font-size="16" font-weight="700">LAB</text><text y="72" fill="#d4e5e1" font-size="15">Preclinical</text></g>
+ <g transform="translate(340 175)"><circle r="35" fill="#6a5a9b"/><text y="6" fill="#fff" font-size="16" font-weight="700">I</text><text y="72" fill="#d4e5e1" font-size="15">Phase 1</text></g>
+ <g transform="translate(545 175)"><circle r="35" fill="#447da0"/><text y="6" fill="#fff" font-size="16" font-weight="700">II</text><text y="72" fill="#d4e5e1" font-size="15">Phase 2</text></g>
+ <g transform="translate(750 175)"><circle r="35" fill="#d26c5b"/><text y="6" fill="#fff" font-size="16" font-weight="700">III</text><text y="72" fill="#d4e5e1" font-size="15">Phase 3 / pivotal</text></g>
+ <g transform="translate(955 175)"><circle r="35" fill="#d4aa4c"/><text y="6" fill="#fff" font-size="14" font-weight="700">✓</text><text y="72" fill="#d4e5e1" font-size="15">Regulatory review</text></g>
+</g>
+</svg>

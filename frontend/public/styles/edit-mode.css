@@ -1,0 +1,89 @@
+/* Edit mode: the live page with an editing bar. Loaded only on /{lang}/edit pages. */
+:root { --le-bar: 60px; --le-ink: #12302a; --le-teal: #0b6b62; }
+body.le-on { padding-top: var(--le-bar); }
+body.le-on .lh { top: var(--le-bar); }
+.le-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.le-bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 200; height: var(--le-bar);
+  display: flex; align-items: center; gap: 12px; padding: 0 16px;
+  background: #12302a; color: #e6f1ee; box-shadow: 0 6px 20px rgba(0,0,0,.18);
+  font: 500 14px/1.2 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.le-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.le-where { flex: 1 1 auto; }
+.le-actions { margin-inline-start: auto; }
+.le-badge { padding: 5px 10px; border-radius: 999px; background: #7fd1bd; color: #0d2a24; font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+.le-select select {
+  height: 38px; max-width: 280px; padding: 0 34px 0 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e6f1ee' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: #fff; font: inherit; appearance: none; text-overflow: ellipsis;
+}
+.le-select select option { color: #12302a; }
+.le-langs { display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: rgba(255,255,255,.08); }
+.le-langs button, .le-format button, .le-more {
+  height: 32px; min-width: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: #e6f1ee; font: inherit; font-weight: 700; cursor: pointer;
+}
+.le-langs button[aria-pressed="true"] { background: #fff; color: #12302a; }
+.le-format { padding: 3px; border-radius: 10px; background: rgba(255,255,255,.06); }
+.le-langs button:hover, .le-format button:hover, .le-more:hover { background: rgba(255,255,255,.14); }
+.le-state { font-size: 13px; color: #a9c6bd; white-space: nowrap; }
+.le-state.dirty { color: #ffd38a; font-weight: 700; }
+.le-save { height: 40px; padding: 0 22px; border: 0; border-radius: 10px; background: #ef725f; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.le-save:disabled { background: rgba(255,255,255,.14); color: #a9c6bd; cursor: default; }
+.le-more { font-size: 20px; height: 40px; width: 40px; padding: 0; }
+
+.le-sheet {
+  position: fixed; z-index: 210; top: calc(var(--le-bar) + 8px); right: 12px; width: min(340px, calc(100vw - 24px));
+  display: grid; gap: 2px; padding: 8px; background: #fff; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.25);
+  font: 500 15px/1.35 Inter, ui-sans-serif, system-ui, sans-serif; color: #12302a;
+}
+.le-sheet a, .le-sheet button { display: block; padding: 12px; border-radius: 10px; color: #12302a; text-decoration: none; border: 0; background: none; text-align: left; font: inherit; cursor: pointer; }
+.le-sheet a:hover, .le-sheet button:hover { background: #eef5f2; }
+.le-sheet-who { padding: 8px 12px; font-size: 13px; color: #6d817c; }
+.le-sheet-tip { margin: 6px 4px 2px; padding: 10px 12px; border-radius: 10px; background: #f3f8f6; font-size: 13px; color: #3f5852; }
+
+/* What can be edited shows itself on hover and while typing. */
+.le-body { outline: none; }
+.le-body :is(p, h1, h2, h3, h4, h5, li, summary, dt, dd, td, th, figcaption, blockquote, .eyebrow):hover,
+[data-edit]:hover { outline: 2px dashed rgba(11, 107, 98, .45); outline-offset: 3px; border-radius: 4px; cursor: text; }
+.le-body :focus, [data-edit]:focus { outline: 2px solid var(--le-teal) !important; outline-offset: 3px; border-radius: 4px; }
+[data-edit] { cursor: text; }
+.le-body a, .lh a, .lf a { cursor: text; }
+/* Folded and hidden parts are shown while editing; the dashed amber line marks them. */
+.le-body [hidden] { display: block !important; outline: 2px dashed #e0b25a; outline-offset: 4px; }
+.le-body [data-widget="directory"]::before {
+  content: "Care directory list · its entries are edited in the Dashboard"; display: block; margin: 18px 0; padding: 18px;
+  border: 2px dashed #8fb8ad; border-radius: 12px; color: #3f5852; font: 600 14px system-ui, sans-serif; text-align: center; background: #f3f8f6;
+}
+
+.le-toast {
+  position: fixed; z-index: 220; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px);
+  padding: 12px 18px; border-radius: 12px; background: #12302a; color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.25);
+  font: 600 14px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.le-toast.error { background: #c0392b; }
+
+@media (max-width: 1100px) {
+  .le-badge, .le-state { display: none; }
+}
+/* Phones: the bar moves to the bottom, in two rows. */
+@media (max-width: 760px) {
+  :root { --le-bar: 0px; }
+  body.le-on { padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
+  .le-bar {
+    top: auto; bottom: 0; height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0; box-shadow: 0 -8px 28px rgba(0,0,0,.22);
+  }
+  .le-where { flex: 1 1 100%; }
+  .le-select { flex: 1; min-width: 0; }
+  .le-select select { width: 100%; max-width: none; height: 42px; font-size: 16px; }
+  .le-langs button { height: 36px; }
+  .le-format { flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .le-format::-webkit-scrollbar { display: none; }
+  .le-format button { flex: none; height: 38px; }
+  .le-actions { margin: 0; }
+  .le-save { height: 44px; }
+  .le-sheet { top: auto; bottom: calc(124px + env(safe-area-inset-bottom)); right: 12px; }
+  .le-toast { bottom: calc(132px + env(safe-area-inset-bottom)); }
+}

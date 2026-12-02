@@ -1,0 +1,156 @@
+[
+ {
+  "area": "header",
+  "href": "/",
+  "style": "plain",
+  "sortOrder": 0,
+  "label": {
+   "ar": "الرئيسية",
+   "en": "Home",
+   "fr": "Accueil"
+  }
+ },
+ {
+  "area": "header",
+  "href": "/services",
+  "style": "plain",
+  "sortOrder": 1,
+  "label": {
+   "ar": "الرعاية والدعم",
+   "en": "Find Care & Support",
+   "fr": "Soins et soutien"
+  }
+ },
+ {
+  "area": "header",
+  "href": "/treatments",
+  "style": "plain",
+  "sortOrder": 2,
+  "label": {
+   "ar": "العلاجات والتجارب السريرية",
+   "en": "Treatments & Trials",
+   "fr": "Traitements et essais"
+  }
+ },
+ {
+  "area": "header",
+  "href": "/transition-to-adult-care",
+  "style": "plain",
+  "sortOrder": 3,
+  "label": {
+   "ar": "الاستعداد لرعاية البالغين",
+   "en": "Preparing for Adult Care",
+   "fr": "Préparer les soins pour adultes"
+  }
+ },
+ {
+  "area": "header",
+  "href": "/resources",
+  "style": "plain",
+  "sortOrder": 4,
+  "label": {
+   "ar": "الموارد",
+   "en": "Resources",
+   "fr": "Ressources"
+  }
+ },
+ {
+  "area": "header",
+  "href": "/family-checklists",
+  "style": "plain",
+  "sortOrder": 5,
+  "label": {
+   "ar": "قوائم عملية",
+   "en": "Practical Checklists",
+   "fr": "Listes pratiques"
+  }
+ },
+ {
+  "area": "header",
+  "href": "/registry#level-2-form",
+  "style": "join",
+  "sortOrder": 6,
+  "label": {
+   "ar": "انضمّوا",
+   "en": "Join",
+   "fr": "Rejoindre"
+  }
+ },
+ {
+  "area": "header",
+  "href": "/about",
+  "style": "plain",
+  "sortOrder": 7,
+  "label": {
+   "ar": "من نحن",
+   "en": "About",
+   "fr": "À propos"
+  }
+ },
+ {
+  "area": "header",
+  "href": "/governance",
+  "style": "plain",
+  "sortOrder": 8,
+  "label": {
+   "ar": "الحوكمة",
+   "en": "Governance",
+   "fr": "Gouvernance"
+  }
+ },
+ {
+  "area": "header",
+  "href": "/donate",
+  "style": "donate",
+  "sortOrder": 9,
+  "label": {
+   "ar": "تبرّع",
+   "en": "Donate",
+   "fr": "Faire un don"
+  }
+ },
+ {
+  "area": "footer",
+  "href": "/treatments",
+  "style": "plain",
+  "sortOrder": 0,
+  "label": {
+   "ar": "العلاجات والتجارب السريرية",
+   "en": "Treatments & Trials",
+   "fr": "Traitements et essais"
+  }
+ },
+ {
+  "area": "footer",
+  "href": "/services",
+  "style": "plain",
+  "sortOrder": 1,
+  "label": {
+   "ar": "الرعاية والدعم",
+   "en": "Find Care & Support",
+   "fr": "Soins et soutien"
+  }
+ },
+ {
+  "area": "footer",
+  "href": "/resources",
+  "style": "plain",
+  "sortOrder": 2,
+  "label": {
+   "ar": "الموارد",
+   "en": "Resources",
+   "fr": "Ressources"
+  }
+ },
+ {
+  "area": "footer",
+  "href": "/contact",
+  "style": "plain",
+  "sortOrder": 3,
+  "label": {
+   "ar": "اتصل بنا",
+   "en": "Contact",
+   "fr": "Contact"
+  }
+ }
+]
