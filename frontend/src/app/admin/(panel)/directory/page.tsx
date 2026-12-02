@@ -5,6 +5,7 @@ import type { AdminProvider, DirectoryLists, Localized } from "@/domain/entities
 import { normalizeText } from "@/application/use-cases/directory-filter";
 import { admin } from "@/infrastructure/admin";
 import { Icon } from "@/presentation/admin/icons";
+import { Dropdown } from "@/presentation/components/ui/Dropdown";
 import { LocalizedFields } from "@/presentation/admin/LocalizedFields";
 import { errorText, useToast } from "@/presentation/admin/Toast";
 
@@ -32,14 +33,10 @@ function ListNames({ lists, onSaved }: { lists: DirectoryLists; onSaved: () => v
     <details className="ad-card" style={{ marginTop: 22 }}>
       <summary className="ad-card-pad" style={{ cursor: "pointer", fontWeight: 600 }}>Rename a directory list</summary>
       <div className="ad-card-pad ad-form" style={{ paddingTop: 0 }}>
-        <label className="ad-field">
+        <div className="ad-field">
           <span>List</span>
-          <select className="ad-select" value={key} onChange={(e) => setKey(e.target.value)}>
-            {lists.categories.map((c) => (
-              <option key={c.key} value={c.key}>{c.name.en}</option>
-            ))}
-          </select>
-        </label>
+          <Dropdown className="ad-dd" label="List" value={key} onChange={setKey} options={lists.categories.map((c) => ({ value: c.key, label: c.name.en }))} />
+        </div>
         <LocalizedFields value={name} onChange={setName} maxLength={200} />
         <div>
           <button type="button" className="ad-btn primary" onClick={save}>Save name</button>
@@ -92,17 +89,27 @@ export default function DirectoryAdmin() {
           <Icon.search />
           <input className="ad-input" type="search" placeholder="Name, service, place, phone…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search providers" />
         </label>
-        <select className="ad-select" style={{ width: "auto", maxWidth: "100%" }} value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Directory list">
-          <option value="">All lists</option>
-          {lists?.categories.map((c) => (
-            <option key={c.key} value={c.key}>{c.name.en}</option>
-          ))}
-        </select>
-        <select className="ad-select" style={{ width: "auto" }} value={status} onChange={(e) => setStatus(e.target.value as typeof status)} aria-label="Status">
-          <option value="">Shown and hidden</option>
-          <option value="shown">Shown</option>
-          <option value="hidden">Hidden</option>
-        </select>
+        <Dropdown
+          className="ad-dd"
+          label="Directory list"
+          value={cat}
+          onChange={setCat}
+          options={[
+            { value: "", label: "All lists", count: rows?.length },
+            ...(lists?.categories ?? []).map((c) => ({ value: c.key, label: c.name.en, count: (rows ?? []).filter((p) => p.categories.includes(c.key)).length })),
+          ]}
+        />
+        <Dropdown
+          className="ad-dd ad-dd-small"
+          label="Status"
+          value={status}
+          onChange={(v) => setStatus(v as typeof status)}
+          options={[
+            { value: "", label: "Shown and hidden", count: rows?.length },
+            { value: "shown", label: "Shown on the site", count: (rows ?? []).filter((p) => p.published).length },
+            { value: "hidden", label: "Hidden", count: (rows ?? []).filter((p) => !p.published).length },
+          ]}
+        />
         <span className="ad-badge off">{shown.length} providers</span>
       </div>
       <div className="ad-card">

@@ -6,6 +6,7 @@ import { knownFrom, returnLabel } from "@/application/use-cases/return-links";
 import { localizeHref } from "@/application/use-cases/site-links";
 import type { Directory as DirectoryData, NamedKey, Provider } from "@/domain/entities/directory";
 import type { Locale } from "@/domain/locale";
+import { Dropdown } from "../ui/Dropdown";
 import { ProviderCard, type CardWords } from "./ProviderCard";
 
 export interface DirectoryWords extends CardWords {
@@ -187,24 +188,21 @@ function DirectorySection(props: {
             }}
           />
         </label>
-        <label>
+        <div className="ld-filter">
           <span>{words.filter}</span>
-          <select
-            aria-label={words.filter}
+          <Dropdown
+            label={words.filter}
             value={governorate}
-            onChange={(e) => {
+            onChange={(v) => {
               setPage(0);
-              setGovernorate(e.target.value);
+              setGovernorate(v);
             }}
-          >
-            <option value="">{words.all}</option>
-            {places.map((g) => (
-              <option key={g.key} value={g.key}>
-                {g.name}
-              </option>
-            ))}
-          </select>
-        </label>
+            options={[
+              { value: "", label: words.all, count: rows.length },
+              ...places.map((g) => ({ value: g.key, label: g.name, count: rows.filter((r) => r.governorates.includes(g.key)).length })),
+            ]}
+          />
+        </div>
       </div>
       <p className="ld-count" aria-live="polite">
         {found.length} {words.count}
