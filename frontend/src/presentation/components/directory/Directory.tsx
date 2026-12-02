@@ -37,7 +37,14 @@ function hashKey(): string {
  * the address (#epilepsy-directory) is shown; on a topic page (e.g. equipment) its one list
  * is always shown. Each list can be searched, filtered by governorate and paged.
  */
-export function Directory({ locale, mode, data, words, returnNames }: { locale: Locale; mode: string; data: DirectoryData; words: DirectoryWords; returnNames: Record<string, string> }) {
+/** Only in edit mode: buttons to add and change providers, and hidden ones shown with a badge. */
+export interface DirectoryEditor {
+  onAdd: (categoryKey: string) => void;
+  onEdit: (code: string) => void;
+  hiddenCodes: Set<string>;
+}
+
+export function Directory({ locale, mode, data, words, returnNames, editor }: { locale: Locale; mode: string; data: DirectoryData; words: DirectoryWords; returnNames: Record<string, string>; editor?: DirectoryEditor }) {
   const [focused, setFocused] = useState<string>("");
   const [origin, setOrigin] = useState("");
   const [requested, setRequested] = useState<{ category: string; code: string } | null>(null);
@@ -66,13 +73,13 @@ export function Directory({ locale, mode, data, words, returnNames }: { locale: 
     const ro = header ? new ResizeObserver(offset) : null;
     if (header) ro?.observe(header);
     // On a single-list page, the page's own "back" link would repeat the list's.
-    if (!all) document.querySelectorAll<HTMLElement>(".ladee-context-return").forEach((a) => (a.hidden = true));
+    if (!all && !editor) document.querySelectorAll<HTMLElement>(".ladee-context-return").forEach((a) => (a.hidden = true));
     return () => {
       window.removeEventListener("hashchange", sync);
       window.removeEventListener("popstate", sync);
       ro?.disconnect();
     };
-  }, [all, data.categories, returnNames]);
+  }, [all, data.categories, returnNames, editor]);
 
   const governorateName = useMemo(() => new Map(data.governorates.map((g) => [g.key, g.name])), [data.governorates]);
   const backHref = origin ? localizeHref(origin, locale) : localizeHref("/services", locale);
@@ -106,6 +113,7 @@ export function Directory({ locale, mode, data, words, returnNames }: { locale: 
           onBack={leaveList}
           browseAllHref={origin && all ? localizeHref("/services", locale) : ""}
           requestedCode={requested?.category === c.key ? requested.code : ""}
+          editor={editor}
         />
       ))}
     </div>
@@ -125,6 +133,7 @@ function DirectorySection(props: {
   onBack: (e: React.MouseEvent) => void;
   browseAllHref: string;
   requestedCode: string;
+  editor?: DirectoryEditor;
 }) {
   const { category, rows, words } = props;
   const requestedRow = props.requestedCode ? rows.find((r) => r.code === props.requestedCode) : undefined;
@@ -158,6 +167,11 @@ function DirectorySection(props: {
         </a>
       )}
       <h2 tabIndex={-1}>{category.name}</h2>
+      {props.editor && (
+        <button type="button" className="ld-edit-add" onClick={() => props.editor!.onAdd(category.key)}>
+          + Add a doctor or provider to this list
+        </button>
+      )}
       <div className="ld-tools">
         <label>
           <span>{words.search}</span>
@@ -202,6 +216,7 @@ function DirectorySection(props: {
             provider={r}
             governorateNames={r.governorates.map((g) => props.governorateName.get(g) ?? g)}
             words={words}
+            editor={props.editor && { onEdit: props.editor.onEdit, hidden: props.editor.hiddenCodes.has(r.code) }}
             focusRef={
               i === 0 && exact && !focusDone.current
                 ? (el) => {

@@ -1,8 +1,10 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put, UseGuards } from '@nestjs/common';
+import { ManageDraftsUseCase } from '../../application/use-cases/admin/manage-drafts.use-case';
 import { ManageDirectoryUseCase } from '../../application/use-cases/admin/manage-directory.use-case';
 import { ManagePagesUseCase } from '../../application/use-cases/admin/manage-pages.use-case';
 import { ManageRegistryUseCase } from '../../application/use-cases/admin/manage-registry.use-case';
 import { ManageSiteUseCase } from '../../application/use-cases/admin/manage-site.use-case';
+import { PageDraft } from '../../domain/repositories/draft.repository';
 import { LocalizedText } from '../../domain/shared/locale';
 import { AdminGuard } from '../guards/admin.guard';
 import {
@@ -12,7 +14,9 @@ import {
   handledSchema,
   keyParam,
   localeParam,
+  navDraftSchema,
   navLinkSchema,
+  pageDraftSchema,
   pageTranslationSchema,
   ProviderBody,
   providerSchema,
@@ -33,6 +37,7 @@ export class AdminController {
     private readonly site: ManageSiteUseCase,
     private readonly directory: ManageDirectoryUseCase,
     private readonly registry: ManageRegistryUseCase,
+    private readonly drafts: ManageDraftsUseCase,
   ) {}
 
   @Get('overview')
@@ -73,6 +78,39 @@ export class AdminController {
   @Patch('pages/:slug/published')
   async publishPage(@Param('slug', new ZodValidationPipe(slugParam)) slug: string, @Body(new ZodValidationPipe(publishedSchema)) body: { published: boolean }) {
     return { page: await this.pages.setPublished(slug, body.published) };
+  }
+
+  // ---- drafts (the website editor saves here; Publish makes them live)
+  @Get('drafts')
+  async listDrafts() {
+    return { drafts: await this.drafts.list() };
+  }
+
+  @Put('drafts/pages/:slug')
+  async draftPage(@Param('slug', new ZodValidationPipe(slugParam)) slug: string, @Body(new ZodValidationPipe(pageDraftSchema)) body: PageDraft) {
+    return { draft: await this.drafts.savePage(slug, body) };
+  }
+
+  @Put('drafts/nav-links/:id')
+  async draftLink(@Param('id', uuid) id: string, @Body(new ZodValidationPipe(navDraftSchema)) body: { label: LocalizedText }) {
+    return { draft: await this.drafts.saveNavLink(id, body.label) };
+  }
+
+  @Put('drafts/texts/:key')
+  async draftText(@Param('key', new ZodValidationPipe(keyParam)) key: string, @Body(new ZodValidationPipe(uiTextSchema)) body: LocalizedText) {
+    return { draft: await this.drafts.saveText(key, body) };
+  }
+
+  @Delete('drafts')
+  @HttpCode(204)
+  async discardDrafts() {
+    await this.drafts.discardAll();
+  }
+
+  @Post('drafts/publish')
+  @HttpCode(200)
+  async publishDrafts() {
+    return this.drafts.publish();
   }
 
   // ---- menu, texts, registry switch

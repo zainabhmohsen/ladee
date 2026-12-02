@@ -1,3 +1,5 @@
+import { DRAFT_REPOSITORY, DraftRepository } from './domain/repositories/draft.repository';
+import { PrismaDraftRepository } from './infrastructure/repositories/prisma-draft.repository';
 import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
@@ -6,6 +8,7 @@ import { HTML_SECTION_READER, HtmlSectionReader } from './application/ports/html
 import { PASSWORD_HASHER, PasswordHasher } from './application/ports/password-hasher.port';
 import { TOKEN_SERVICE, TokenService } from './application/ports/token-service.port';
 import { AdminLoginUseCase, GetCurrentAdminUseCase } from './application/use-cases/admin/admin-auth.use-case';
+import { ManageDraftsUseCase } from './application/use-cases/admin/manage-drafts.use-case';
 import { ManageDirectoryUseCase } from './application/use-cases/admin/manage-directory.use-case';
 import { ManagePagesUseCase } from './application/use-cases/admin/manage-pages.use-case';
 import { ManageRegistryUseCase } from './application/use-cases/admin/manage-registry.use-case';
@@ -63,6 +66,7 @@ const env = loadEnv();
     { provide: SITE_REPOSITORY, useClass: PrismaSiteRepository },
     { provide: DIRECTORY_REPOSITORY, useClass: PrismaDirectoryRepository },
     { provide: CALLBACK_REQUEST_REPOSITORY, useClass: PrismaCallbackRequestRepository },
+    { provide: DRAFT_REPOSITORY, useClass: PrismaDraftRepository },
     { provide: CLOCK, useValue: new SystemClock() },
     { provide: ID_GENERATOR, useValue: new UuidIdGenerator() },
     // Use cases are plain classes with no framework code; this is the one place that hands them their dependencies.
@@ -109,6 +113,11 @@ const env = loadEnv();
       inject: [CALLBACK_REQUEST_REPOSITORY, CLOCK],
     },
     AdminGuard,
+    {
+      provide: ManageDraftsUseCase,
+      useFactory: (d: DraftRepository, p: ManagePagesUseCase, s: ManageSiteUseCase, c: Clock) => new ManageDraftsUseCase(d, p, s, c),
+      inject: [DRAFT_REPOSITORY, ManagePagesUseCase, ManageSiteUseCase, CLOCK],
+    },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_FILTER, useClass: ErrorFilter },
   ],

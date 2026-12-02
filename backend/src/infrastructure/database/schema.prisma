@@ -209,3 +209,13 @@ model Admin {
 
   @@map("admins")
 }
+
+/// Changes made in the website editor that are not live yet. "Publish" applies them all and
+/// removes them. The key says what is changed: "page:<slug>", "nav:<link id>" or "text:<key>".
+model Draft {
+  key       String   @id @db.VarChar(200)
+  value     Json
+  updatedAt DateTime @map("updated_at")
+
+  @@map("drafts")
+}

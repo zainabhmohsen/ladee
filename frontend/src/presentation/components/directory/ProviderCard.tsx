@@ -45,9 +45,30 @@ function Field({ label, values, type, words }: { label: string; values: string[]
   );
 }
 
-export function ProviderCard({ provider: p, governorateNames, words, focusRef }: { provider: Provider; governorateNames: string[]; words: CardWords; focusRef?: (el: HTMLElement | null) => void }) {
+export function ProviderCard({
+  provider: p,
+  governorateNames,
+  words,
+  focusRef,
+  editor,
+}: {
+  provider: Provider;
+  governorateNames: string[];
+  words: CardWords;
+  focusRef?: (el: HTMLElement | null) => void;
+  /** Edit mode only. */
+  editor?: { onEdit: (code: string) => void; hidden: boolean };
+}) {
   return (
     <article className="ld-card" data-provider-id={p.code} ref={focusRef} tabIndex={focusRef ? -1 : undefined}>
+      {editor && (
+        <div className="ld-edit-bar" dir="ltr" lang="en">
+          {editor.hidden ? <span className="ld-edit-hidden">Hidden from visitors</span> : <span />}
+          <button type="button" className="ld-edit-btn" onClick={() => editor.onEdit(p.code)}>
+            ✎ Edit
+          </button>
+        </div>
+      )}
       <h3 dir="auto">{p.name}</h3>
       <dl>
         {p.websiteOnly ? (

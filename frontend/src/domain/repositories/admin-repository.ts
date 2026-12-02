@@ -1,6 +1,6 @@
 import type {
-  AdminNavLink, AdminOverview, AdminPage, AdminPageSummary, AdminProvider, AdminSiteContent, AdminText, AdminUser,
-  CallbackRequestRow, DirectoryLists, Localized, ProviderInput,
+  AdminDraft, AdminNavLink, AdminOverview, AdminPage, AdminPageSummary, AdminProvider, AdminSiteContent, AdminText, AdminUser,
+  CallbackRequestRow, DirectoryLists, Localized, ProviderInput, PublishResult,
 } from "../entities/admin";
 import type { Locale } from "../locale";
 
@@ -31,6 +31,14 @@ export interface AdminRepository {
 
   callbackRequests(): Promise<CallbackRequestRow[]>;
   setCallbackHandled(id: string, handled: boolean): Promise<void>;
+
+  /** The website editor's unpublished changes, and making them live. */
+  drafts(): Promise<AdminDraft[]>;
+  draftPage(slug: string, value: Partial<Record<Locale, { title: string; html: string }>>): Promise<void>;
+  draftNavLink(id: string, label: Localized): Promise<void>;
+  draftText(key: string, text: Localized): Promise<void>;
+  discardDrafts(): Promise<void>;
+  publishDrafts(): Promise<PublishResult>;
 
   /** Makes saved changes show on the public site straight away. */
   publish(): Promise<void>;

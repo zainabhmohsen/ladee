@@ -22,6 +22,12 @@ export const pageTranslationSchema = z.object({ title: text(TITLE_MAX), html: te
 export const publishedSchema = z.object({ published: z.boolean() }).strict();
 export const navLinkSchema = z.object({ label: localized(120), href: text(300) }).strict();
 export const uiTextSchema = localized(2000);
+/** A page draft: only the edited languages. Checked fully when it is published. */
+export const pageDraftSchema = z
+  .object({ ar: pageTranslationSchema.optional(), en: pageTranslationSchema.optional(), fr: pageTranslationSchema.optional() })
+  .strict()
+  .refine((v) => v.ar || v.en || v.fr, 'Nothing to save');
+export const navDraftSchema = z.object({ label: localized(120) }).strict();
 export const callbacksOpenSchema = z.object({ open: z.boolean() }).strict();
 export const handledSchema = z.object({ handled: z.boolean() }).strict();
 export const categoryNameSchema = z.object({ name: localized(200) }).strict();

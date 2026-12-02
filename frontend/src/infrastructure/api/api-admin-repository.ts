@@ -1,7 +1,7 @@
 import type { AdminRepository } from "@/domain/repositories/admin-repository";
 import type {
-  AdminNavLink, AdminOverview, AdminPage, AdminPageSummary, AdminProvider, AdminSiteContent, AdminText, AdminUser,
-  CallbackRequestRow, DirectoryLists,
+  AdminDraft, AdminNavLink, AdminOverview, AdminPage, AdminPageSummary, AdminProvider, AdminSiteContent, AdminText, AdminUser,
+  CallbackRequestRow, DirectoryLists, PublishResult,
 } from "@/domain/entities/admin";
 
 export class AdminApiError extends Error {
@@ -68,6 +68,13 @@ export class ApiAdminRepository implements AdminRepository {
 
   callbackRequests = async () => (await call<{ requests: CallbackRequestRow[] }>("GET", api("/callbacks"))).requests;
   setCallbackHandled = (id: string, handled: boolean) => call<void>("PATCH", api(`/callbacks/${id}`), { handled });
+
+  drafts = async () => (await call<{ drafts: AdminDraft[] }>("GET", api("/drafts"))).drafts;
+  draftPage = async (slug: string, value: Partial<Record<string, { title: string; html: string }>>) => void (await call("PUT", api(`/drafts/pages/${slug}`), value));
+  draftNavLink = async (id: string, label: { en: string; ar: string; fr: string }) => void (await call("PUT", api(`/drafts/nav-links/${id}`), { label }));
+  draftText = async (key: string, text: { en: string; ar: string; fr: string }) => void (await call("PUT", api(`/drafts/texts/${encodeURIComponent(key)}`), text));
+  discardDrafts = () => call<void>("DELETE", api("/drafts"));
+  publishDrafts = () => call<PublishResult>("POST", api("/drafts/publish"));
 
   publish = () => call<void>("POST", "/admin/publish");
 }

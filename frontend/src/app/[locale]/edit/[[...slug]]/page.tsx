@@ -21,8 +21,8 @@ export default async function EditPage({ params }: { params: Params }) {
 
   const me = await serverAdmin.me();
   if (!me) redirect(`/admin/login?next=${encodeURIComponent(here)}`);
-  const [page, pages, site] = await Promise.all([serverAdmin.page(slug), serverAdmin.pages(), serverAdmin.siteContent()]);
+  const [page, pages, site, drafts] = await Promise.all([serverAdmin.page(slug), serverAdmin.pages(), serverAdmin.siteContent(), serverAdmin.drafts()]);
   if (!page || !site) notFound();
 
-  return <LiveEditor key={`${locale}/${slug}`} locale={locale} page={page} pages={pages} site={site} admin={me} />;
+  return <LiveEditor key={`${locale}/${slug}`} locale={locale} page={page} pages={pages} site={site} drafts={drafts} admin={me} />;
 }

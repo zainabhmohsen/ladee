@@ -1,6 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
-import type { AdminPage, AdminPageSummary, AdminSiteContent, AdminUser } from "@/domain/entities/admin";
+import type { AdminDraft, AdminPage, AdminPageSummary, AdminSiteContent, AdminUser } from "@/domain/entities/admin";
 
 const API_URL = process.env.API_URL ?? "http://localhost:8121";
 export const ADMIN_COOKIE = "ladee_admin";
@@ -20,4 +20,5 @@ export const serverAdmin = {
   page: async (slug: string) => (await get<{ page: AdminPage }>(`/pages/${encodeURIComponent(slug)}`))?.page ?? null,
   pages: async () => (await get<{ pages: AdminPageSummary[] }>("/pages"))?.pages ?? [],
   siteContent: () => get<AdminSiteContent>("/site"),
+  drafts: async () => (await get<{ drafts: AdminDraft[] }>("/drafts"))?.drafts ?? [],
 };

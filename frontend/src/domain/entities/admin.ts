@@ -28,6 +28,17 @@ export interface AdminPage {
   translations: Partial<Record<Locale, { title: string; html: string; updatedAt: string }>>;
 }
 
+/** A change made in the website editor that is not live yet. */
+export type AdminDraft =
+  | { key: string; kind: "page"; name: string; value: Partial<Record<Locale, { title: string; html: string }>>; updatedAt: string }
+  | { key: string; kind: "nav"; name: string; value: { label: Localized }; updatedAt: string }
+  | { key: string; kind: "text"; name: string; value: Localized; updatedAt: string };
+
+export interface PublishResult {
+  published: number;
+  failed: { key: string; message: string }[];
+}
+
 export interface AdminNavLink {
   id: string;
   area: "header" | "footer";

@@ -1,3 +1,4 @@
+import { Draft, draftKey, DraftRepository } from '../src/domain/repositories/draft.repository';
 import { Clock } from '../src/application/ports/clock.port';
 import { IdGenerator } from '../src/application/ports/id-generator.port';
 import { CallbackRequest } from '../src/domain/entities/callback-request.entity';
@@ -105,3 +106,11 @@ export function provider(over: Partial<Provider> & { code: string; name: string 
 }
 
 export const tri = (en: string, ar = en, fr = en): LocalizedText => ({ en, ar, fr });
+
+export class InMemoryDrafts implements DraftRepository {
+  readonly rows = new Map<string, Draft>();
+  async list() { return [...this.rows.values()]; }
+  async save(d: Draft) { this.rows.set(draftKey(d), d); }
+  async remove(d: Parameters<DraftRepository['remove']>[0]) { this.rows.delete(draftKey(d)); }
+  async removeAll() { this.rows.clear(); }
+}
