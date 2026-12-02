@@ -12,6 +12,7 @@ import { EditThisPage } from "@/presentation/components/shell/EditThisPage";
 import { LanguageGate } from "@/presentation/components/shell/LanguageGate";
 import { SiteFooter } from "@/presentation/components/shell/SiteFooter";
 import { SiteHeader, type HeaderWords } from "@/presentation/components/shell/SiteHeader";
+import { styleHref } from "@/shared/styles";
 
 // Pages are built on first visit and kept for an hour; saving in the dashboard refreshes them at once.
 export const revalidate = 3600;
@@ -77,12 +78,12 @@ export default async function SitePage({ params }: { params: Params }) {
     const data = await content.directory(locale, mode);
     if (data) directories.push({ mode, data, words: directoryWords(chrome), returnNames: names });
   }
-  const callbackWords = { patientName: say(chrome, "registry.patientName"), send: say(chrome, "registry.send"), sent: say(chrome, "registry.sent"), failed: say(chrome, "registry.failed"), check: say(chrome, "registry.check") };
+  const callbackWords = { patientName: say(chrome, "registry.patientName"), condition: say(chrome, "registry.condition"), send: say(chrome, "registry.send"), sent: say(chrome, "registry.sent"), failed: say(chrome, "registry.failed"), check: say(chrome, "registry.check") };
   const behaviors = (
     <PageBehaviors locale={locale} slug={slug} returnNames={names} callbacksOpen={chrome.callbacksOpen} callbackWords={callbackWords} readAbout={say(chrome, "condition.readAbout")} />
   );
-  const stylesheet = <link rel="stylesheet" href={`/styles/${page.styleProfile}.css`} precedence="default" />;
-  const phoneStyles = <link rel="stylesheet" href="/styles/site-chrome.css" precedence="default" />;
+  const stylesheet = <link rel="stylesheet" href={styleHref(page.styleProfile)} precedence="default" />;
+  const phoneStyles = <link rel="stylesheet" href={styleHref("site-chrome")} precedence="default" />;
   const lang = page.contentLocale !== locale ? page.contentLocale : undefined;
 
   if (page.layout === "printable") {

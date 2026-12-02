@@ -2,6 +2,7 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from "react";
 import { direction, type Locale } from "@/domain/locale";
+import { styleHref } from "@/shared/styles";
 
 export interface VisualEditorHandle {
   /** The edited body, cleaned of the editor's own marks. */
@@ -22,7 +23,7 @@ a{cursor:text}
 
 function srcdoc(html: string, locale: Locale, styleProfile: string, mainClass: string, printable: boolean) {
   const root = printable ? `<div id="ladee-edit-root">${html}</div>` : `<main id="ladee-edit-root" class="${mainClass.replace(/"/g, "")}">${html}</main>`;
-  return `<!doctype html><html lang="${locale}" dir="${direction(locale)}"><head><meta charset="utf-8"><link rel="stylesheet" href="/styles/${styleProfile}.css"><style>${EDITOR_CSS}</style></head><body>${root}</body></html>`;
+  return `<!doctype html><html lang="${locale}" dir="${direction(locale)}"><head><meta charset="utf-8"><link rel="stylesheet" href="${styleHref(styleProfile)}"><style>${EDITOR_CSS}</style></head><body>${root}</body></html>`;
 }
 
 /**

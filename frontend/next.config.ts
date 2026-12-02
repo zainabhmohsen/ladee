@@ -27,8 +27,12 @@ const SECURITY_HEADERS = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
 ];
 
+/** Changes on every deploy; added to stylesheet addresses so browsers fetch the new ones (see src/shared/styles.ts). */
+const STYLE_VERSION = process.env.VERCEL_DEPLOYMENT_ID ?? Date.now().toString(36);
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: { NEXT_PUBLIC_STYLE_VERSION: STYLE_VERSION },
   devIndicators: false,
   async headers() {
     return [
