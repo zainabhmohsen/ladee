@@ -15,6 +15,22 @@ const schema = z.object({
   SESSION_HOURS: z.coerce.number().int().min(1).max(24 * 30).default(12),
   /** Set to 1 when the API runs behind one proxy (for the real client IP in rate limits). */
   TRUST_PROXY: z.coerce.number().int().min(0).max(1).default(0),
+  /**
+   * Email for each new Join request (optional: without SMTP_HOST nothing is sent).
+   * Any mail account that allows SMTP works, e.g. Zoho: smtp.zoho.com, port 465, the full
+   * address as user, and an app-specific password made in Zoho's security settings.
+   */
+  SMTP_HOST: z.string().optional(),
+  SMTP_PORT: z.coerce.number().int().positive().default(465),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASS: z.string().optional(),
+  /** The sender shown in the email; the SMTP user when empty. */
+  SMTP_FROM: z.string().optional(),
+  /** Who gets the email, comma-separated. */
+  JOIN_NOTIFY_TO: z
+    .string()
+    .default('')
+    .transform((v) => v.split(',').map((x) => x.trim()).filter(Boolean)),
 });
 
 export type Env = z.infer<typeof schema>;

@@ -1,3 +1,5 @@
+import { JOIN_NOTIFIER, JoinNotifier } from './application/ports/join-notifier.port';
+import { SmtpJoinNotifier } from './infrastructure/mail/smtp-join-notifier';
 import { DRAFT_REPOSITORY, DraftRepository } from './domain/repositories/draft.repository';
 import { PrismaDraftRepository } from './infrastructure/repositories/prisma-draft.repository';
 import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
@@ -33,7 +35,7 @@ import { CALLBACK_REQUEST_REPOSITORY, CallbackRequestRepository } from './domain
 import { DIRECTORY_REPOSITORY, DirectoryRepository } from './domain/repositories/directory.repository';
 import { PAGE_REPOSITORY, PageRepository } from './domain/repositories/page.repository';
 import { SITE_REPOSITORY, SiteRepository } from './domain/repositories/site.repository';
-import { ENV, loadEnv } from './infrastructure/config/env';
+import { Env, ENV, loadEnv } from './infrastructure/config/env';
 import { PrismaService } from './infrastructure/database/prisma.service';
 import { PrismaCallbackRequestRepository } from './infrastructure/repositories/prisma-callback-request.repository';
 import { PrismaDirectoryRepository } from './infrastructure/repositories/prisma-directory.repository';
@@ -81,10 +83,11 @@ const env = loadEnv();
     },
     {
       provide: RequestCallbackUseCase,
-      useFactory: (site: SiteRepository, requests: CallbackRequestRepository, ids: IdGenerator, clock: Clock) =>
-        new RequestCallbackUseCase(site, requests, ids, clock),
-      inject: [SITE_REPOSITORY, CALLBACK_REQUEST_REPOSITORY, ID_GENERATOR, CLOCK],
+      useFactory: (site: SiteRepository, requests: CallbackRequestRepository, ids: IdGenerator, clock: Clock, notifier: JoinNotifier) =>
+        new RequestCallbackUseCase(site, requests, ids, clock, notifier),
+      inject: [SITE_REPOSITORY, CALLBACK_REQUEST_REPOSITORY, ID_GENERATOR, CLOCK, JOIN_NOTIFIER],
     },
+    { provide: JOIN_NOTIFIER, useFactory: (env: Env) => new SmtpJoinNotifier(env), inject: [ENV] },
     // Dashboard
     { provide: ADMIN_REPOSITORY, useClass: PrismaAdminRepository },
     { provide: PASSWORD_HASHER, useClass: Argon2PasswordHasher },

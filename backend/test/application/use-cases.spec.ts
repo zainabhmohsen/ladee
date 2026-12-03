@@ -76,17 +76,28 @@ describe('RequestCallback', () => {
 
   it('is refused while requests are closed', async () => {
     const saved = new InMemoryCallbacks();
-    const uc = new RequestCallbackUseCase(new InMemorySite(), saved, new CountingIds(), new FixedClock());
+    const sent: string[] = [];
+    const uc = new RequestCallbackUseCase(new InMemorySite(), saved, new CountingIds(), new FixedClock(), { newRequest: async (r) => void sent.push(r.patientName) });
     await expect(uc.execute(input)).rejects.toBeInstanceOf(UnavailableError);
     expect(saved.rows).toHaveLength(0);
+    expect(sent).toEqual([]);
   });
 
   it('saves the request once open, and still checks it', async () => {
     const saved = new InMemoryCallbacks();
-    const uc = new RequestCallbackUseCase(new InMemorySite({ [SETTINGS.callbacksOpen]: true }), saved, new CountingIds(), new FixedClock());
+    const sent: string[] = [];
+    const uc = new RequestCallbackUseCase(new InMemorySite({ [SETTINGS.callbacksOpen]: true }), saved, new CountingIds(), new FixedClock(), { newRequest: async (r) => void sent.push(r.patientName) });
     await expect(uc.execute(input)).resolves.toEqual({ received: true });
     await expect(uc.execute({ ...input, phone: 'x' })).rejects.toBeInstanceOf(ValidationError);
     expect(saved.rows.map((r) => [r.patientName, r.contactName])).toEqual([['Rami Haddad', 'Rana']]);
+    expect(sent).toEqual(['Rami Haddad']);
+  });
+
+  it('keeps the request when the email fails', async () => {
+    const saved = new InMemoryCallbacks();
+    const uc = new RequestCallbackUseCase(new InMemorySite({ [SETTINGS.callbacksOpen]: true }), saved, new CountingIds(), new FixedClock(), { newRequest: async () => { throw new Error('mail down'); } });
+    await expect(uc.execute(input)).resolves.toEqual({ received: true });
+    expect(saved.rows).toHaveLength(1);
   });
 });
 
