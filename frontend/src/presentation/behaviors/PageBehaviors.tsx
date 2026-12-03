@@ -25,7 +25,7 @@ export function PageBehaviors(props: { locale: Locale; slug: string; returnNames
     conditionExplorer(readAbout);
     treatmentFilters();
     governanceTabs();
-    registryCallback(locale, callbacksOpen, callbackWords);
+    if (slug === "registry") registryCallback(locale, callbacksOpen, callbackWords);
     document.querySelectorAll<HTMLButtonElement>("article.print-sheet button, .printable-page article button").forEach((b) => b.addEventListener("click", () => window.print()));
     return revealTarget();
   }, [locale, slug, returnNames, callbacksOpen, callbackWords, readAbout]);

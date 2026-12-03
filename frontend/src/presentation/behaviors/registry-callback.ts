@@ -16,7 +16,8 @@ export interface CallbackWords {
  * switched off it stays greyed out, as on the original site.
  */
 export function registryCallback(locale: Locale, open: boolean, words: CallbackWords) {
-  const fieldset = document.querySelector<HTMLFieldSetElement>(".intake-panel fieldset");
+  // Only the Join form has a phone field; other intake panels (e.g. parent groups) are left alone.
+  const fieldset = document.querySelector<HTMLInputElement>('.intake-panel fieldset input[name="phone"]')?.closest("fieldset");
   if (!fieldset || !open || fieldset.dataset.ready) return;
   fieldset.dataset.ready = "1";
   document.querySelectorAll<HTMLElement>(".flow-status").forEach((s) => (s.hidden = true));
