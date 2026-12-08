@@ -228,5 +228,30 @@
   "en": "Patient’s name",
   "ar": "اسم المريض",
   "fr": "Nom du patient"
+ },
+ "groups.chooseOne": {
+  "en": "Which group interests you? Choose one.",
+  "ar": "أيّ مجموعة تهمّكم؟ اختاروا واحدة.",
+  "fr": "Quel groupe vous intéresse ? Choisissez-en un."
+ },
+ "groups.send": {
+  "en": "Request an invitation",
+  "ar": "اطلبوا دعوة",
+  "fr": "Demandez une invitation"
+ },
+ "groups.sent": {
+  "en": "Thank you. The group coordinator will contact you.",
+  "ar": "شكرًا لكم. سيتواصل معكم منسّق المجموعة.",
+  "fr": "Merci. Le coordinateur du groupe vous contactera."
+ },
+ "groups.failed": {
+  "en": "We could not send your request. Please try again.",
+  "ar": "تعذّر إرسال طلبكم. حاولوا مرة أخرى.",
+  "fr": "Votre demande n’a pas pu être envoyée. Réessayez."
+ },
+ "groups.check": {
+  "en": "Please add your name, a phone number or email, choose a group and agree to be contacted.",
+  "ar": "يرجى إدخال اسمكم ورقم هاتف أو بريد إلكتروني، واختيار مجموعة، والموافقة على التواصل معكم.",
+  "fr": "Indiquez votre nom, un téléphone ou un e-mail, choisissez un groupe et acceptez d’être contacté."
  }
 }

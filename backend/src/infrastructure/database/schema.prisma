@@ -200,6 +200,21 @@ model CallbackRequest {
   @@map("callback_requests")
 }
 
+/// A family asking to be invited to a parent group (Family Support page); also emailed to the team.
+model GroupRequest {
+  id        String   @id @db.Uuid
+  name      String   @db.VarChar(120)
+  /// Phone number or email for the invitation, as written.
+  contact   String   @db.VarChar(160)
+  /// One of the groups on the page, e.g. "scn1a" or "cdkl5".
+  groupKey  String   @map("group_key") @db.VarChar(40)
+  locale    Locale
+  createdAt DateTime @map("created_at")
+
+  @@index([createdAt])
+  @@map("group_requests")
+}
+
 /// Someone who may change the site's content. Made with `npm run admin:create`; there is no sign-up.
 model Admin {
   id           String    @id @db.Uuid

@@ -24,4 +24,13 @@ export class ApiVisitorRepository implements VisitorRepository {
     });
     if (!res.ok) throw new ApiError(res.status);
   }
+
+  async requestGroupInvite(input: { name: string; contact: string; group: string; permission: true; locale: Locale }): Promise<void> {
+    const res = await fetch("/api/registry/parent-groups", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    });
+    if (!res.ok) throw new ApiError(res.status);
+  }
 }

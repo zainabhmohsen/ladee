@@ -1,6 +1,8 @@
 import { Logger } from '@nestjs/common';
 import nodemailer from 'nodemailer';
+import { GroupNotifier } from '../../application/ports/group-notifier.port';
 import { JoinNotifier } from '../../application/ports/join-notifier.port';
+import { GroupRequest } from '../../domain/entities/group-request.entity';
 import { CallbackRequest } from '../../domain/entities/callback-request.entity';
 import { Env } from '../config/env';
 
@@ -30,8 +32,27 @@ export function joinEmail(r: CallbackRequest, dashboardUrl: string) {
   };
 }
 
+/** The email for a parent-group invitation request. */
+export function groupEmail(r: GroupRequest) {
+  const rows: [string, string][] = [
+    ['Group', r.groupName],
+    ['Name', r.name],
+    ['Phone or email', r.contact],
+    ['Language', LANGUAGE[r.locale] ?? r.locale],
+    ['Sent', r.createdAt.toISOString().replace('T', ' ').slice(0, 16) + ' UTC'],
+  ];
+  return {
+    subject: `New LADEE parent group request: ${r.groupName}`,
+    text: `A family asked to join a parent group on the LADEE website (Family Support page).\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n`,
+    html:
+      `<p>A family asked to join a parent group on the LADEE website (Family Support page).</p><table cellpadding="6" style="border-collapse:collapse">` +
+      rows.map(([k, v]) => `<tr><td style="color:#5d716c">${escape(k)}</td><td dir="auto"><strong>${escape(v)}</strong></td></tr>`).join('') +
+      `</table>`,
+  };
+}
+
 /** Sends each new Join request by email through any SMTP account (Zoho, Gmail…). Does nothing when not set up. */
-export class SmtpJoinNotifier implements JoinNotifier {
+export class SmtpJoinNotifier implements JoinNotifier, GroupNotifier {
   private readonly log = new Logger('JoinEmail');
   private readonly transport;
   private readonly dashboardUrl: string;
@@ -59,6 +80,16 @@ export class SmtpJoinNotifier implements JoinNotifier {
     } catch (e) {
       // The request is saved and shows in the dashboard; only the email is missing.
       this.log.error(`Join request email not sent: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+
+  async newGroupRequest(r: GroupRequest): Promise<void> {
+    if (!this.transport) return;
+    try {
+      await this.transport.sendMail({ from: this.env.SMTP_FROM || this.env.SMTP_USER, to: this.env.JOIN_NOTIFY_TO, ...groupEmail(r) });
+    } catch (e) {
+      // The request is saved in the database; only the email is missing.
+      this.log.error(`Parent group request email not sent: ${e instanceof Error ? e.message : String(e)}`);
     }
   }
 }

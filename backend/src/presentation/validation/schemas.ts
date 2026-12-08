@@ -36,3 +36,14 @@ export type LocaleQuery = z.infer<typeof localeQuery>;
 export type DirectoryQuery = z.infer<typeof directoryQuery>;
 export type SearchQuery = z.infer<typeof searchQuery>;
 export type CallbackBody = z.infer<typeof callbackSchema>;
+
+export const groupRequestSchema = z
+  .object({
+    name: z.string().trim().min(2).max(CONTACT_NAME_MAX),
+    contact: z.string().trim().min(5).max(160),
+    group: z.string().trim().min(2).max(40),
+    permission: z.literal(true),
+    locale: z.enum(['en', 'ar', 'fr']),
+  })
+  .strict();
+export type GroupRequestBody = z.infer<typeof groupRequestSchema>;

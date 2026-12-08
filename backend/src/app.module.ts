@@ -1,4 +1,8 @@
 import { JOIN_NOTIFIER, JoinNotifier } from './application/ports/join-notifier.port';
+import { GROUP_NOTIFIER, GroupNotifier } from './application/ports/group-notifier.port';
+import { RequestGroupInviteUseCase } from './application/use-cases/registry/request-group-invite.use-case';
+import { GROUP_REQUEST_REPOSITORY, GroupRequestRepository } from './domain/repositories/group-request.repository';
+import { PrismaGroupRequestRepository } from './infrastructure/repositories/prisma-group-request.repository';
 import { SmtpJoinNotifier } from './infrastructure/mail/smtp-join-notifier';
 import { DRAFT_REPOSITORY, DraftRepository } from './domain/repositories/draft.repository';
 import { PrismaDraftRepository } from './infrastructure/repositories/prisma-draft.repository';
@@ -88,6 +92,13 @@ const env = loadEnv();
       inject: [SITE_REPOSITORY, CALLBACK_REQUEST_REPOSITORY, ID_GENERATOR, CLOCK, JOIN_NOTIFIER],
     },
     { provide: JOIN_NOTIFIER, useFactory: (env: Env) => new SmtpJoinNotifier(env), inject: [ENV] },
+    { provide: GROUP_NOTIFIER, useExisting: JOIN_NOTIFIER },
+    { provide: GROUP_REQUEST_REPOSITORY, useClass: PrismaGroupRequestRepository },
+    {
+      provide: RequestGroupInviteUseCase,
+      useFactory: (requests: GroupRequestRepository, ids: IdGenerator, clock: Clock, notifier: GroupNotifier) => new RequestGroupInviteUseCase(requests, ids, clock, notifier),
+      inject: [GROUP_REQUEST_REPOSITORY, ID_GENERATOR, CLOCK, GROUP_NOTIFIER],
+    },
     // Dashboard
     { provide: ADMIN_REPOSITORY, useClass: PrismaAdminRepository },
     { provide: PASSWORD_HASHER, useClass: Argon2PasswordHasher },
