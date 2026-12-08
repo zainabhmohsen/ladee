@@ -194,9 +194,15 @@
 .lf-brand-text { display: flex; flex-direction: column; gap: 3px; line-height: 1.35; }
 .lf-brand-text strong { color: #fff; font-size: 19px; letter-spacing: .08em; }
 .lf-brand-text span { font-size: 13px; color: #a9c6bd; }
-.lf-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 22px; }
-.lf-links a { padding: 6px 0; font-size: 14.5px; font-weight: 600; color: #e6f1ee; }
-.lf-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+/* Footer links: a soft light pill on hover, white text. Background is set on every state so the
+   older page styles (nav a:hover { background: light green }) can't paint a light box behind white text. */
+.lf-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 8px; }
+.lf-links a {
+  padding: 8px 14px; border-radius: 10px; background: transparent;
+  font-size: 14.5px; font-weight: 600; color: #e6f1ee; transition: background-color .15s ease, color .15s ease;
+}
+.lf-links a:hover, .lf-links a:focus-visible { background: rgba(255, 255, 255, .14); color: #fff; text-decoration: none; }
+.lf-links a:active { background: rgba(255, 255, 255, .2); color: #fff; }
 .lf-bottom {
   display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
   margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12);
