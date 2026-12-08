@@ -34,9 +34,6 @@ export function parentGroups(locale: Locale, given: GroupWords) {
   fieldset.dataset.ready = "1";
   fieldset.disabled = false;
 
-  // The "Preview only, not open yet" line sits just above the form.
-  const note = fieldset.previousElementSibling;
-  if (note instanceof HTMLParagraphElement && !note.querySelector("a")) note.hidden = true;
 
   const name = fieldset.querySelector<HTMLInputElement>('input[name="parent_name"]')!;
   const contact = fieldset.querySelector<HTMLInputElement>('input[name="contact"]')!;

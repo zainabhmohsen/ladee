@@ -75,6 +75,8 @@ function cleanBody(root: HTMLElement): string {
   });
   copy.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
   copy.querySelectorAll(`[${SEL_ATTR}]`).forEach((el) => el.removeAttribute(SEL_ATTR));
+  // The editor's own "Double-click to open…" hints on links (also removes ones saved by mistake before).
+  copy.querySelectorAll<HTMLElement>("a[title^='Double-click to open this']").forEach((a) => a.removeAttribute("title"));
   // The care directory is drawn live into its placeholder while editing; only the placeholder is saved.
   copy.querySelectorAll("[data-widget]").forEach((el) => el.replaceChildren());
   return copy.innerHTML.trim();
