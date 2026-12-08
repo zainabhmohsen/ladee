@@ -14,7 +14,7 @@ const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<':
 export function joinEmail(r: CallbackRequest, dashboardUrl: string) {
   const rows: [string, string][] = [
     ["Patient's name", r.patientName],
-    ['Condition', r.condition],
+    ...(r.condition ? ([['Condition', r.condition]] as [string, string][]) : []),
     ['Phone', r.phone],
     ['Filled in by', r.contactName || '—'],
     ['Language', LANGUAGE[r.locale] ?? r.locale],

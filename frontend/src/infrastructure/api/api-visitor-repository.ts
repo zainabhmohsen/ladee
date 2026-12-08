@@ -16,7 +16,7 @@ export class ApiVisitorRepository implements VisitorRepository {
     return ((await res.json()) as { hits: SearchHit[] }).hits;
   }
 
-  async requestCallback(input: { patientName: string; condition: string; contactName?: string; phone: string; permission: true; locale: Locale }): Promise<void> {
+  async requestCallback(input: { patientName: string; contactName?: string; phone: string; permission: true; locale: Locale }): Promise<void> {
     const res = await fetch("/api/registry/callbacks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

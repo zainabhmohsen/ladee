@@ -18,7 +18,7 @@ export default function RegistryPage() {
   }, [toast]);
 
   const toggle = async (value: boolean) => {
-    if (value && !window.confirm("Open the Join form? Families will be able to leave the patient’s name, condition and a phone number.")) return;
+    if (value && !window.confirm("Open the Join form? Families will be able to leave the patient’s name and a phone number.")) return;
     try {
       await admin.setCallbacksOpen(value);
       setOpen(value);
@@ -45,14 +45,14 @@ export default function RegistryPage() {
       <div className="ad-head">
         <div>
           <h1>Join requests</h1>
-          <p>Families who pressed Join on the site: the patient&apos;s name, condition and a phone number for the study coordinator to call.</p>
+          <p>Families who pressed Join on the site: the patient&apos;s name and a phone number for the study coordinator to call.</p>
         </div>
       </div>
       <div className="ad-card ad-card-pad" style={{ marginBottom: 18, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
         <div>
           <strong>Join form on the site</strong>
           <div style={{ color: "var(--muted)", fontSize: 14, marginTop: 4 }}>
-            {open ? "Open: families can send the patient’s name, condition and a phone number." : "Closed: the form is shown greyed out, as “not available yet”."}
+            {open ? "Open: families can send the patient’s name and a phone number." : "Closed: the form is shown greyed out, as “not available yet”."}
           </div>
         </div>
         {open !== null && (
@@ -71,7 +71,6 @@ export default function RegistryPage() {
           <thead>
             <tr>
               <th>Patient&apos;s name</th>
-              <th>Condition</th>
               <th>Phone</th>
               <th>Filled in by</th>
               <th>Language</th>
@@ -82,18 +81,17 @@ export default function RegistryPage() {
           <tbody>
             {!rows && (
               <tr>
-                <td colSpan={7}><div className="ad-skel" /></td>
+                <td colSpan={6}><div className="ad-skel" /></td>
               </tr>
             )}
             {rows && !rows.length && (
               <tr>
-                <td colSpan={7} className="ad-empty">No requests yet.</td>
+                <td colSpan={6} className="ad-empty">No requests yet.</td>
               </tr>
             )}
             {rows?.map((r) => (
               <tr key={r.id} className={r.handledAt ? "done" : undefined}>
                 <td dir="auto"><strong>{r.patientName || "—"}</strong></td>
-                <td dir="auto">{r.condition || "—"}</td>
                 <td className="nowrap">
                   <a className="ad-phone" href={`tel:${r.phone.replace(/[^\d+]/g, "")}`} dir="ltr">{r.phone}</a>
                 </td>

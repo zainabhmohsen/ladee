@@ -215,9 +215,9 @@
   "fr": "Votre demande n’a pas pu être envoyée. Réessayez."
  },
  "registry.check": {
-  "en": "Please add the patient’s name, the condition, a phone number and your permission to be called.",
-  "ar": "يرجى إدخال اسم المريض والمرض ورقم الهاتف والموافقة على الاتصال.",
-  "fr": "Indiquez le nom du patient, la maladie, un numéro de téléphone et votre accord pour être appelé."
+  "en": "Please add the patient’s name, a phone number and your permission to be called.",
+  "ar": "يرجى إدخال اسم المريض ورقم الهاتف والموافقة على الاتصال.",
+  "fr": "Indiquez le nom du patient, un numéro de téléphone et votre accord pour être appelé."
  },
  "condition.readAbout": {
   "en": "Read about",
@@ -228,10 +228,5 @@
   "en": "Patient’s name",
   "ar": "اسم المريض",
   "fr": "Nom du patient"
- },
- "registry.condition": {
-  "en": "Condition or diagnosis",
-  "ar": "المرض أو التشخيص",
-  "fr": "Maladie ou diagnostic"
  }
 }

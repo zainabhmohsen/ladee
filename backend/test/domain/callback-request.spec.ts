@@ -18,8 +18,9 @@ describe('CallbackRequest (Join form)', () => {
     expect(CallbackRequest.create({ ...base, contactName: undefined }).contactName).toBe('');
   });
 
-  it("needs the patient's condition", () => {
-    expect(() => CallbackRequest.create({ ...base, condition: ' ' })).toThrow(ValidationError);
+  it('no longer needs a condition (the form stopped asking), but still limits its length', () => {
+    expect(CallbackRequest.create({ ...base, condition: undefined }).condition).toBe('');
+    expect(CallbackRequest.create({ ...base, condition: ' ' }).condition).toBe('');
     expect(() => CallbackRequest.create({ ...base, condition: 'x'.repeat(201) })).toThrow(ValidationError);
   });
 

@@ -3,7 +3,6 @@ import { visitor } from "@/infrastructure/visitor";
 
 export interface CallbackWords {
   patientName: string;
-  condition: string;
   send: string;
   sent: string;
   failed: string;
@@ -11,7 +10,7 @@ export interface CallbackWords {
 }
 
 /**
- * The Join form on the registry page: the patient's name and condition (required), the
+ * The Join form on the registry page: the patient's name (required), the
  * caller's name (optional) and a phone number, sent to the study coordinator. While LADEE has the form
  * switched off it stays greyed out, as on the original site.
  */
@@ -23,7 +22,7 @@ export function registryCallback(locale: Locale, open: boolean, words: CallbackW
   document.querySelectorAll<HTMLElement>(".flow-status").forEach((s) => (s.hidden = true));
   fieldset.disabled = false;
 
-  // The patient's name and condition come first; the page's own fields follow.
+  // The patient's name comes first; the page's own fields follow.
   const field = (label: string, name: string, max: number) => {
     const wrap = document.createElement("label");
     const text = document.createElement("span");
@@ -38,10 +37,8 @@ export function registryCallback(locale: Locale, open: boolean, words: CallbackW
     return { wrap, input };
   };
   const patientField = field(words.patientName, "patient_name", 120);
-  const conditionField = field(words.condition, "condition", 200);
   const patient = patientField.input;
-  const condition = conditionField.input;
-  fieldset.prepend(patientField.wrap, conditionField.wrap);
+  fieldset.prepend(patientField.wrap);
 
   const name = fieldset.querySelector<HTMLInputElement>('input[name="contact_name"]');
   const phone = fieldset.querySelector<HTMLInputElement>('input[name="phone"]')!;
@@ -77,12 +74,11 @@ export function registryCallback(locale: Locale, open: boolean, words: CallbackW
   };
   button.addEventListener("click", async () => {
     const patientName = patient.value.trim();
-    const conditionText = condition.value.trim();
     const number = phone.value.trim();
-    if (patientName.length < 2 || conditionText.length < 2 || number.replace(/\D/g, "").length < 7 || !permission.checked) return say(words.check);
+    if (patientName.length < 2 || number.replace(/\D/g, "").length < 7 || !permission.checked) return say(words.check);
     button.disabled = true;
     try {
-      await visitor.requestCallback({ patientName, condition: conditionText, contactName: name?.value.trim() || undefined, phone: number, permission: true, locale });
+      await visitor.requestCallback({ patientName, contactName: name?.value.trim() || undefined, phone: number, permission: true, locale });
       fieldset.disabled = true;
       button.hidden = true;
       say(words.sent);

@@ -78,7 +78,7 @@ export default async function SitePage({ params }: { params: Params }) {
     const data = await content.directory(locale, mode);
     if (data) directories.push({ mode, data, words: directoryWords(chrome), returnNames: names });
   }
-  const callbackWords = { patientName: say(chrome, "registry.patientName"), condition: say(chrome, "registry.condition"), send: say(chrome, "registry.send"), sent: say(chrome, "registry.sent"), failed: say(chrome, "registry.failed"), check: say(chrome, "registry.check") };
+  const callbackWords = { patientName: say(chrome, "registry.patientName"), send: say(chrome, "registry.send"), sent: say(chrome, "registry.sent"), failed: say(chrome, "registry.failed"), check: say(chrome, "registry.check") };
   const behaviors = (
     <PageBehaviors locale={locale} slug={slug} returnNames={names} callbacksOpen={chrome.callbacksOpen} callbackWords={callbackWords} readAbout={say(chrome, "condition.readAbout")} />
   );

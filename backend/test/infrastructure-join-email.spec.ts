@@ -12,4 +12,12 @@ describe('join request email', () => {
     expect(m.html).toContain('Rami &lt;b&gt;Haddad&lt;/b&gt;');
     expect(m.html).not.toContain('<b>Haddad');
   });
+
+  it('leaves out the condition line now that the form no longer asks for it', () => {
+    const r = CallbackRequest.create({ id: '2', patientName: 'Rami Haddad', phone: '03 123 456', permission: true, locale: 'en', now: new Date('2026-12-03T08:30:00Z') });
+    const m = joinEmail(r, 'https://ladee-lb.vercel.app/admin/registry');
+    expect(m.text).not.toContain('Condition');
+    expect(m.html).not.toContain('Condition');
+    expect(m.text).toContain('Phone: 03 123 456');
+  });
 });

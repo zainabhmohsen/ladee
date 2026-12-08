@@ -23,7 +23,8 @@ export const searchQuery = z
 export const callbackSchema = z
   .object({
     patientName: z.string().trim().min(2).max(CONTACT_NAME_MAX),
-    condition: z.string().trim().min(2).max(CONDITION_MAX),
+    // No longer on the form; still accepted so older pages in a visitor's browser keep working.
+    condition: z.string().trim().max(CONDITION_MAX).optional(),
     contactName: z.string().trim().max(CONTACT_NAME_MAX).optional(),
     phone: z.string().trim().min(7).max(40),
     permission: z.literal(true),

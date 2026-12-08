@@ -9,7 +9,7 @@ import { JoinNotifier } from '../../ports/join-notifier.port';
 
 export interface CallbackInput {
   patientName: string;
-  condition: string;
+  condition?: string;
   contactName?: string;
   phone: string;
   permission: boolean;
@@ -17,7 +17,7 @@ export interface CallbackInput {
 }
 
 /**
- * A family joins: they leave the patient's name, the condition and a phone number for the
+ * A family joins: they leave the patient's name and a phone number for the
  * coordinator, who also gets an email. Only once requests are switched on.
  */
 export class RequestCallbackUseCase {
