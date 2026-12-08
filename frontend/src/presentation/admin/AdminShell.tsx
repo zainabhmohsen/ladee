@@ -10,13 +10,14 @@ import { Icon, Mark } from "./icons";
 import { ToastProvider } from "./Toast";
 
 /**
- * The dashboard only shows Join requests; everything else is changed in "Edit the website".
+ * The dashboard shows Join and parent-group requests and the directory; everything else is changed in "Edit the website".
  * (The older Pages, Care directory, Menu and Site texts screens are kept in the code but not
  * linked: src/proxy.ts sends their addresses here.)
  */
 const NAV = [
   { href: "/admin", label: "Overview", short: "Home", icon: Icon.home, tab: true },
   { href: "/admin/registry", label: "Join requests", short: "Joins", icon: Icon.phone, tab: true },
+  { href: "/admin/parent-groups", label: "Parent groups", short: "Groups", icon: Icon.groups, tab: true },
   { href: "/admin/directory", label: "Doctors & services", short: "Doctors", icon: Icon.directory, tab: true },
 ];
 const EDIT_SITE = "/ar/edit";

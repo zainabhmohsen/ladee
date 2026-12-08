@@ -209,7 +209,9 @@ model GroupRequest {
   /// One of the groups on the page, e.g. "scn1a" or "cdkl5".
   groupKey  String   @map("group_key") @db.VarChar(40)
   locale    Locale
-  createdAt DateTime @map("created_at")
+  createdAt DateTime  @map("created_at")
+  /// When the team ticked it as contacted in the dashboard.
+  handledAt DateTime? @map("handled_at")
 
   @@index([createdAt])
   @@map("group_requests")

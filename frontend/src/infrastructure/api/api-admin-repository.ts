@@ -1,7 +1,7 @@
 import type { AdminRepository } from "@/domain/repositories/admin-repository";
 import type {
   AdminDraft, AdminNavLink, AdminOverview, AdminPage, AdminPageSummary, AdminProvider, AdminSiteContent, AdminText, AdminUser,
-  CallbackRequestRow, DirectoryLists, PublishResult,
+  CallbackRequestRow, DirectoryLists, GroupRequestRow, PublishResult,
 } from "@/domain/entities/admin";
 
 export class AdminApiError extends Error {
@@ -68,6 +68,8 @@ export class ApiAdminRepository implements AdminRepository {
 
   callbackRequests = async () => (await call<{ requests: CallbackRequestRow[] }>("GET", api("/callbacks"))).requests;
   setCallbackHandled = (id: string, handled: boolean) => call<void>("PATCH", api(`/callbacks/${id}`), { handled });
+  groupRequests = async () => (await call<{ requests: GroupRequestRow[] }>("GET", api("/group-requests"))).requests;
+  setGroupRequestHandled = (id: string, handled: boolean) => call<void>("PATCH", api(`/group-requests/${id}`), { handled });
 
   drafts = async () => (await call<{ drafts: AdminDraft[] }>("GET", api("/drafts"))).drafts;
   draftPage = async (slug: string, value: Partial<Record<string, { title: string; html: string }>>) => void (await call("PUT", api(`/drafts/pages/${slug}`), value));

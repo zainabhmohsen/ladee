@@ -79,7 +79,7 @@ export default async function SitePage({ params }: { params: Params }) {
     if (data) directories.push({ mode, data, words: directoryWords(chrome), returnNames: names });
   }
   const callbackWords = { patientName: say(chrome, "registry.patientName"), send: say(chrome, "registry.send"), sent: say(chrome, "registry.sent"), failed: say(chrome, "registry.failed"), check: say(chrome, "registry.check") };
-  const groupWords = { chooseOne: say(chrome, "groups.chooseOne"), send: say(chrome, "groups.send"), sent: say(chrome, "groups.sent"), failed: say(chrome, "groups.failed"), check: say(chrome, "groups.check") };
+  const groupWords = { chooseOne: say(chrome, "groups.chooseOne"), send: say(chrome, "groups.send"), sent: say(chrome, "groups.sent"), failed: say(chrome, "groups.failed"), check: say(chrome, "groups.check"), needName: say(chrome, "groups.needName"), needContact: say(chrome, "groups.needContact"), needGroup: say(chrome, "groups.needGroup"), needAgree: say(chrome, "groups.needAgree") };
   const behaviors = (
     <PageBehaviors locale={locale} slug={slug} returnNames={names} callbacksOpen={chrome.callbacksOpen} callbackWords={callbackWords} groupWords={groupWords} readAbout={say(chrome, "condition.readAbout")} />
   );

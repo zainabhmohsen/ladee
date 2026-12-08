@@ -1,6 +1,6 @@
 import type {
   AdminDraft, AdminNavLink, AdminOverview, AdminPage, AdminPageSummary, AdminProvider, AdminSiteContent, AdminText, AdminUser,
-  CallbackRequestRow, DirectoryLists, Localized, ProviderInput, PublishResult,
+  CallbackRequestRow, DirectoryLists, GroupRequestRow, Localized, ProviderInput, PublishResult,
 } from "../entities/admin";
 import type { Locale } from "../locale";
 
@@ -31,6 +31,8 @@ export interface AdminRepository {
 
   callbackRequests(): Promise<CallbackRequestRow[]>;
   setCallbackHandled(id: string, handled: boolean): Promise<void>;
+  groupRequests(): Promise<GroupRequestRow[]>;
+  setGroupRequestHandled(id: string, handled: boolean): Promise<void>;
 
   /** The website editor's unpublished changes, and making them live. */
   drafts(): Promise<AdminDraft[]>;

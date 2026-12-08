@@ -253,5 +253,25 @@
   "en": "Please add your name, a phone number or email, choose a group and agree to be contacted.",
   "ar": "يرجى إدخال اسمكم ورقم هاتف أو بريد إلكتروني، واختيار مجموعة، والموافقة على التواصل معكم.",
   "fr": "Indiquez votre nom, un téléphone ou un e-mail, choisissez un groupe et acceptez d’être contacté."
+ },
+ "groups.needName": {
+  "en": "Please write your name.",
+  "ar": "يرجى كتابة اسمكم.",
+  "fr": "Indiquez votre nom."
+ },
+ "groups.needContact": {
+  "en": "Please write a phone number (at least 7 digits) or an email address.",
+  "ar": "يرجى كتابة رقم هاتف (7 أرقام على الأقل) أو بريد إلكتروني.",
+  "fr": "Indiquez un numéro de téléphone (au moins 7 chiffres) ou une adresse e-mail."
+ },
+ "groups.needGroup": {
+  "en": "Please choose a group.",
+  "ar": "يرجى اختيار مجموعة.",
+  "fr": "Choisissez un groupe."
+ },
+ "groups.needAgree": {
+  "en": "Please tick “I agree to be contacted” at the end of the form.",
+  "ar": "يرجى وضع علامة على «أوافق على التواصل معي» في آخر النموذج.",
+  "fr": "Cochez « J’accepte d’être contacté » à la fin du formulaire."
  }
 }

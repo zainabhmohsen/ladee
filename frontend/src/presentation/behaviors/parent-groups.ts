@@ -7,6 +7,10 @@ export interface GroupWords {
   sent: string;
   failed: string;
   check: string;
+  needName: string;
+  needContact: string;
+  needGroup: string;
+  needAgree: string;
 }
 
 /**
@@ -15,9 +19,9 @@ export interface GroupWords {
  */
 /** Used until the texts from the dashboard reach the page (they are cached for up to an hour). */
 const FALLBACK: Record<Locale, GroupWords> = {
-  en: { chooseOne: "Which group interests you? Choose one.", send: "Request an invitation", sent: "Thank you. The group coordinator will contact you.", failed: "We could not send your request. Please try again.", check: "Please add your name, a phone number or email, choose a group and agree to be contacted." },
-  ar: { chooseOne: "أيّ مجموعة تهمّكم؟ اختاروا واحدة.", send: "اطلبوا دعوة", sent: "شكرًا لكم. سيتواصل معكم منسّق المجموعة.", failed: "تعذّر إرسال طلبكم. حاولوا مرة أخرى.", check: "يرجى إدخال اسمكم ورقم هاتف أو بريد إلكتروني، واختيار مجموعة، والموافقة على التواصل معكم." },
-  fr: { chooseOne: "Quel groupe vous intéresse ? Choisissez-en un.", send: "Demandez une invitation", sent: "Merci. Le coordinateur du groupe vous contactera.", failed: "Votre demande n’a pas pu être envoyée. Réessayez.", check: "Indiquez votre nom, un téléphone ou un e-mail, choisissez un groupe et acceptez d’être contacté." },
+  en: { chooseOne: "Which group interests you? Choose one.", send: "Request an invitation", sent: "Thank you. The group coordinator will contact you.", failed: "We could not send your request. Please try again.", check: "Please add your name, a phone number or email, choose a group and agree to be contacted.", needName: "Please write your name.", needContact: "Please write a phone number (at least 7 digits) or an email address.", needGroup: "Please choose a group.", needAgree: "Please tick “I agree to be contacted” at the end of the form." },
+  ar: { chooseOne: "أيّ مجموعة تهمّكم؟ اختاروا واحدة.", send: "اطلبوا دعوة", sent: "شكرًا لكم. سيتواصل معكم منسّق المجموعة.", failed: "تعذّر إرسال طلبكم. حاولوا مرة أخرى.", check: "يرجى إدخال اسمكم ورقم هاتف أو بريد إلكتروني، واختيار مجموعة، والموافقة على التواصل معكم.", needName: "يرجى كتابة اسمكم.", needContact: "يرجى كتابة رقم هاتف (7 أرقام على الأقل) أو بريد إلكتروني.", needGroup: "يرجى اختيار مجموعة.", needAgree: "يرجى وضع علامة على «أوافق على التواصل معي» في آخر النموذج." },
+  fr: { chooseOne: "Quel groupe vous intéresse ? Choisissez-en un.", send: "Demandez une invitation", sent: "Merci. Le coordinateur du groupe vous contactera.", failed: "Votre demande n’a pas pu être envoyée. Réessayez.", check: "Indiquez votre nom, un téléphone ou un e-mail, choisissez un groupe et acceptez d’être contacté.", needName: "Indiquez votre nom.", needContact: "Indiquez un numéro de téléphone (au moins 7 chiffres) ou une adresse e-mail.", needGroup: "Choisissez un groupe.", needAgree: "Cochez « J’accepte d’être contacté » à la fin du formulaire." },
 };
 
 export function parentGroups(locale: Locale, given: GroupWords) {
@@ -71,7 +75,21 @@ export function parentGroups(locale: Locale, given: GroupWords) {
     const who = name.value.trim();
     const reach = contact.value.trim();
     const group = groups.find((g) => g.checked)?.value;
-    if (who.length < 2 || !looksOk(reach) || !group || !permission.checked) return say(words.check);
+    // Say exactly what is missing, and move to it.
+    const missing: [boolean, string, HTMLElement | undefined][] = [
+      [who.length < 2, words.needName, name],
+      [!looksOk(reach), words.needContact, contact],
+      [!group, words.needGroup, groups[0]],
+      [!permission.checked, words.needAgree, permission],
+    ];
+    const first = missing.find(([bad]) => bad);
+    if (first) {
+      say(first[1]);
+      first[2]?.focus();
+      first[2]?.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
+    if (!group) return;
     button.disabled = true;
     try {
       await visitor.requestGroupInvite({ name: who, contact: reach, group, permission: true, locale });

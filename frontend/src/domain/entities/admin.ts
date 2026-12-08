@@ -99,6 +99,17 @@ export interface CallbackRequestRow {
   handledAt: string | null;
 }
 
+export interface GroupRequestRow {
+  id: string;
+  name: string;
+  contact: string;
+  groupKey: string;
+  groupName: string;
+  locale: Locale;
+  createdAt: string;
+  handledAt: string | null;
+}
+
 export interface AdminOverview {
   pages: number;
   hiddenPages: number;
@@ -107,6 +118,7 @@ export interface AdminOverview {
   texts: number;
   callbacksOpen: boolean;
   openRequests: number;
+  openGroupRequests: number;
   recentPages: AdminPageSummary[];
 }
 

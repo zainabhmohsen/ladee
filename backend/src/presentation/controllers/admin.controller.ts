@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, P
 import { ManageDraftsUseCase } from '../../application/use-cases/admin/manage-drafts.use-case';
 import { ManageDirectoryUseCase } from '../../application/use-cases/admin/manage-directory.use-case';
 import { ManagePagesUseCase } from '../../application/use-cases/admin/manage-pages.use-case';
+import { ManageGroupRequestsUseCase } from '../../application/use-cases/admin/manage-group-requests.use-case';
 import { ManageRegistryUseCase } from '../../application/use-cases/admin/manage-registry.use-case';
 import { ManageSiteUseCase } from '../../application/use-cases/admin/manage-site.use-case';
 import { PageDraft } from '../../domain/repositories/draft.repository';
@@ -37,12 +38,19 @@ export class AdminController {
     private readonly site: ManageSiteUseCase,
     private readonly directory: ManageDirectoryUseCase,
     private readonly registry: ManageRegistryUseCase,
+    private readonly groupRequests: ManageGroupRequestsUseCase,
     private readonly drafts: ManageDraftsUseCase,
   ) {}
 
   @Get('overview')
   async overview() {
-    const [pages, site, providers, openRequests] = await Promise.all([this.pages.list(), this.site.overview(), this.directory.list(), this.registry.countOpen()]);
+    const [pages, site, providers, openRequests, openGroupRequests] = await Promise.all([
+      this.pages.list(),
+      this.site.overview(),
+      this.directory.list(),
+      this.registry.countOpen(),
+      this.groupRequests.countOpen(),
+    ]);
     return {
       pages: pages.length,
       hiddenPages: pages.filter((p) => !p.published).length,
@@ -51,6 +59,7 @@ export class AdminController {
       texts: site.texts.length,
       callbacksOpen: site.callbacksOpen,
       openRequests,
+      openGroupRequests,
       recentPages: [...pages].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 6),
     };
   }
@@ -181,5 +190,17 @@ export class AdminController {
   @HttpCode(204)
   async handled(@Param('id', uuid) id: string, @Body(new ZodValidationPipe(handledSchema)) body: { handled: boolean }) {
     await this.registry.setHandled(id, body.handled);
+  }
+
+  // ---- parent group requests
+  @Get('group-requests')
+  async listGroupRequests() {
+    return { requests: await this.groupRequests.list() };
+  }
+
+  @Patch('group-requests/:id')
+  @HttpCode(204)
+  async groupHandled(@Param('id', uuid) id: string, @Body(new ZodValidationPipe(handledSchema)) body: { handled: boolean }) {
+    await this.groupRequests.setHandled(id, body.handled);
   }
 }

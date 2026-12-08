@@ -1,6 +1,7 @@
 import { JOIN_NOTIFIER, JoinNotifier } from './application/ports/join-notifier.port';
 import { GROUP_NOTIFIER, GroupNotifier } from './application/ports/group-notifier.port';
 import { RequestGroupInviteUseCase } from './application/use-cases/registry/request-group-invite.use-case';
+import { ManageGroupRequestsUseCase } from './application/use-cases/admin/manage-group-requests.use-case';
 import { GROUP_REQUEST_REPOSITORY, GroupRequestRepository } from './domain/repositories/group-request.repository';
 import { PrismaGroupRequestRepository } from './infrastructure/repositories/prisma-group-request.repository';
 import { SmtpJoinNotifier } from './infrastructure/mail/smtp-join-notifier';
@@ -94,6 +95,11 @@ const env = loadEnv();
     { provide: JOIN_NOTIFIER, useFactory: (env: Env) => new SmtpJoinNotifier(env), inject: [ENV] },
     { provide: GROUP_NOTIFIER, useExisting: JOIN_NOTIFIER },
     { provide: GROUP_REQUEST_REPOSITORY, useClass: PrismaGroupRequestRepository },
+    {
+      provide: ManageGroupRequestsUseCase,
+      useFactory: (r: GroupRequestRepository, c: Clock) => new ManageGroupRequestsUseCase(r, c),
+      inject: [GROUP_REQUEST_REPOSITORY, CLOCK],
+    },
     {
       provide: RequestGroupInviteUseCase,
       useFactory: (requests: GroupRequestRepository, ids: IdGenerator, clock: Clock, notifier: GroupNotifier) => new RequestGroupInviteUseCase(requests, ids, clock, notifier),

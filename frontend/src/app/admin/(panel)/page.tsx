@@ -49,6 +49,14 @@ export default function OverviewPage() {
           <span className={data?.callbacksOpen ? "ad-badge" : "ad-badge off"}>{data ? (data.callbacksOpen ? "Join form is open" : "Join form is closed") : "…"}</span>
         </a>
 
+        <a className="ad-card ad-home-tile" href="/admin/parent-groups">
+          <span className="ad-home-icon soft" aria-hidden="true"><Icon.groups /></span>
+          <strong>Parent groups</strong>
+          <span className="ad-home-big">{data?.openGroupRequests ?? "–"}</span>
+          <span>{data ? (data.openGroupRequests === 1 ? "family waiting to be contacted" : "families waiting to be contacted") : " "}</span>
+          <span className="ad-badge">Invitation requests</span>
+        </a>
+
         <a className="ad-card ad-home-tile" href="/admin/directory">
           <span className="ad-home-icon soft" aria-hidden="true"><Icon.directory /></span>
           <strong>Doctors & services</strong>
