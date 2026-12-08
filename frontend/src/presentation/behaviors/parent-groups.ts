@@ -24,6 +24,9 @@ const FALLBACK: Record<Locale, GroupWords> = {
   fr: { chooseOne: "Quel groupe vous intéresse ? Choisissez-en un.", send: "Demandez une invitation", sent: "Merci. Le coordinateur du groupe vous contactera.", failed: "Votre demande n’a pas pu être envoyée. Réessayez.", check: "Indiquez votre nom, un téléphone ou un e-mail, choisissez un groupe et acceptez d’être contacté.", needName: "Indiquez votre nom.", needContact: "Indiquez un numéro de téléphone (au moins 7 chiffres) ou une adresse e-mail.", needGroup: "Choisissez un groupe.", needAgree: "Cochez « J’accepte d’être contacté » à la fin du formulaire." },
 };
 
+const SENT_TITLE: Record<Locale, string> = { en: "Request sent", ar: "تم إرسال طلبكم", fr: "Demande envoyée" };
+const GROUP_LABEL: Record<Locale, string> = { en: "Group", ar: "المجموعة", fr: "Groupe" };
+
 export function parentGroups(locale: Locale, given: GroupWords) {
   // A text that is still missing shows as its key (e.g. "groups.send"): use the built-in wording.
   const words = Object.fromEntries(
@@ -34,7 +37,6 @@ export function parentGroups(locale: Locale, given: GroupWords) {
   fieldset.dataset.ready = "1";
   fieldset.disabled = false;
 
-
   const name = fieldset.querySelector<HTMLInputElement>('input[name="parent_name"]')!;
   const contact = fieldset.querySelector<HTMLInputElement>('input[name="contact"]')!;
   const permission = fieldset.querySelector<HTMLInputElement>('input[name="permission"]')!;
@@ -43,6 +45,8 @@ export function parentGroups(locale: Locale, given: GroupWords) {
   name.maxLength = 120;
   name.autocomplete = "name";
   contact.maxLength = 160;
+  // The agreement is set apart from the list of groups by a light line.
+  permission.closest("label")?.classList.add("pg-agree");
 
   // Only one group can be ticked: ticking one clears the others.
   const legend = fieldset.querySelector(".parent-group-options legend span");
@@ -90,9 +94,28 @@ export function parentGroups(locale: Locale, given: GroupWords) {
     button.disabled = true;
     try {
       await visitor.requestGroupInvite({ name: who, contact: reach, group, permission: true, locale });
-      fieldset.disabled = true;
-      button.hidden = true;
-      say(words.sent);
+      // Replace the form with a clear confirmation that names the group.
+      const groupName = groups.find((g) => g.checked)?.closest("label")?.textContent?.trim() ?? "";
+      const done = document.createElement("div");
+      done.className = "pg-sent";
+      done.setAttribute("role", "status");
+      const tick = document.createElement("span");
+      tick.className = "pg-tick";
+      tick.setAttribute("aria-hidden", "true");
+      tick.textContent = "✓";
+      const text = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = SENT_TITLE[locale];
+      const thanks = document.createElement("p");
+      thanks.textContent = words.sent;
+      const chosen = document.createElement("p");
+      chosen.className = "pg-chosen";
+      chosen.textContent = `${GROUP_LABEL[locale]}: ${groupName}`;
+      text.append(title, thanks, chosen);
+      done.append(tick, text);
+      fieldset.hidden = true;
+      fieldset.after(done);
+      done.scrollIntoView({ block: "center", behavior: "smooth" });
     } catch {
       button.disabled = false;
       say(words.failed);

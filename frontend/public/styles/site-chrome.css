@@ -313,3 +313,13 @@ main { overflow-wrap: anywhere; }
 .ld-tools .ld-filter > span { font-size: 14px; font-weight: 650; }
 .ld-tools .dd-button { min-height: 47px; border-color: #a4c0b6; border-radius: 10px; font-weight: 600; }
 .ld-tools .dd-button:focus-visible { outline: none; }
+
+/* Parent-groups form (Family Support): the agreement set apart, and the confirmation after sending. */
+#parent-groups [hidden] { display: none !important; }
+#parent-groups .pg-agree { border-top: 1px solid #dce8e3; padding-top: 16px; margin-top: 6px; }
+#parent-groups .message { margin: 0; }
+#parent-groups .pg-sent { display: flex; gap: 14px; align-items: flex-start; margin-top: 8px; padding: 18px 20px; border-radius: 14px; background: #eaf6f1; border: 1px solid #b9dccd; color: #163f37; }
+#parent-groups .pg-tick { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #0b6b62; color: #fff; font-weight: 800; font-size: 18px; }
+#parent-groups .pg-sent strong { display: block; font-size: 17px; margin-bottom: 4px; }
+#parent-groups .pg-sent p { margin: 2px 0; color: #2f5049; }
+#parent-groups .pg-sent .pg-chosen { font-weight: 600; color: #163f37; }
