@@ -323,3 +323,9 @@ main { overflow-wrap: anywhere; }
 #parent-groups .pg-sent strong { display: block; font-size: 17px; margin-bottom: 4px; }
 #parent-groups .pg-sent p { margin: 2px 0; color: #2f5049; }
 #parent-groups .pg-sent .pg-chosen { font-weight: 600; color: #163f37; }
+
+/* Footer at the bottom of the window on short pages (Practical Checklists left white space under it).
+   The page fills the window height and the main content takes the space left over. */
+body:has(> footer.lf) { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body:has(> footer.lf) > main { flex: 1 0 auto; }
+body:has(> footer.lf) > header, body:has(> footer.lf) > footer.lf { flex-shrink: 0; }
